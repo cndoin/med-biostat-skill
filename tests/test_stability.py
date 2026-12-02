@@ -40,7 +40,11 @@ CASES = {
 
 def _mk(name, text):
     p = TMP / f"{name}.tsv"
-    p.write_text(text, encoding="utf-8", newline="")
+    # newline="" 必须保留：它关掉换行翻译，让 crlf_utf8_bom 用例真的落成 CRLF。
+    # 不能用 Path.write_text(..., newline="")：那个参数是 3.10 才加的，3.9 会 TypeError
+    # （Tier 0 就是 3.9）。open() 的 newline= 从 2.x 起就有，语义完全一致。
+    with open(p, "w", encoding="utf-8", newline="") as fh:
+        fh.write(text)
     return p
 
 

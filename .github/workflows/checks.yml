@@ -17,7 +17,12 @@ jobs:
   # ────────────────────────────────────────────────────────────────────────
   tier0-stdlib:
     name: Tier 0 (stdlib only, py3.9)
-    runs-on: ubuntu-latest
+    # 必须钉住 24.04：ubuntu-latest 已经滚到 26.04，而 python-versions 里
+    # 3.9 只有 16.04/18.04/20.04/22.04/24.04 的构建，**没有 26.04**。
+    # 于是 setup-python 会在装解释器这一步就失败，测试根本没机会跑：
+    #   ##[error]The version '3.9' with architecture 'x64' was not found for Ubuntu 26.04.
+    # 3.10 及以上才补齐了 26.04 构建，所以下面 full 矩阵那边 ubuntu-latest 没问题。
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 

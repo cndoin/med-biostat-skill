@@ -94,11 +94,17 @@ class TestCIndexRegression(unittest.TestCase):
 
 
 # ============================================================ P0-2 roc_auc
-@unittest.skipUnless(H.has("numpy"),
-                     "vendor.engines 需要 numpy（当前测试进程没有；"
+@unittest.skipUnless(H.has("numpy") and H.has("pandas") and H.has("scipy"),
+                     "vendor.engines.modeling 顶层 import numpy/pandas/scipy 三件套"
+                     "（当前测试进程缺其中至少一件；"
                      "请用带科学栈的解释器运行 run_all.py，或设 BIOSTAT_SCI_PYTHON）")
 class TestRocAucRegression(unittest.TestCase):
-    """vendor/engines/modeling.py roc_curve：并列分数时折点左移，AUC 高估。"""
+    """vendor/engines/modeling.py roc_curve：并列分数时折点左移，AUC 高估。
+
+    门禁原先只查 numpy，但 modeling.py 顶层还有 `from scipy import stats`：
+    有 numpy 无 scipy 的解释器会放行本类，然后在 import 处抛
+    ModuleNotFoundError —— 那是 ERROR 而不是 skip。门禁必须与模块真实依赖一致。
+    """
 
     def test_minimal_tie_case(self):
         from vendor.engines import modeling as md
@@ -331,7 +337,8 @@ class TestPipelineConfigValidation(unittest.TestCase):
         cp = subprocess.run(
             [PY, str(PKG / "pipeline" / "run_drug_target_mr.py"),
              "--config", str(cf), "--outdir", str(base / f"out_{name}"), "--json"],
-            capture_output=True, text=True, encoding="utf-8", errors="replace")
+            capture_output=True, text=True, encoding="utf-8", errors="replace",
+                            env=H.CHILD_ENV)
         H.assert_no_crash(cp.stderr, cp.returncode, "run_drug_target_mr.py")
         return cp.returncode, json.loads(cp.stdout)
 
@@ -432,9 +439,13 @@ class TestMetaGates(unittest.TestCase):
         而不能只看退出码。
         """
         crash = subprocess.run([PY, "-c", "raise SystemExit(1)"],
-                              capture_output=True, text=True)
+                              capture_output=True, text=True,
+                              encoding="utf-8", errors="replace",
+                            env=H.CHILD_ENV)
         real_crash = subprocess.run([PY, "-c", "1/0"],
-                                    capture_output=True, text=True)
+                                    capture_output=True, text=True,
+                                    encoding="utf-8", errors="replace",
+                            env=H.CHILD_ENV)
         self.assertEqual(crash.returncode, real_crash.returncode)
         self.assertNotEqual(crash.stderr, real_crash.stderr,
                             "退出码相同但 stderr 不同 → 必须看 stderr")

@@ -21,6 +21,27 @@ TESTS = Path(__file__).resolve().parent
 PKG = TESTS.parent
 sys.path.insert(0, str(TESTS))
 
+
+def _force_utf8_stdio():
+    """Make this script's own output survive a non-UTF-8 console.
+
+    The summary below is Chinese. On a Windows runner the console code page is
+    cp1252, so `print()` raises UnicodeEncodeError and the run reports failure
+    for a reason that has nothing to do with any test. Reconfiguring the stream
+    is enough and keeps every byte that would have been written otherwise;
+    errors="backslashreplace" is a last resort that still cannot raise.
+    """
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            try:
+                reconfigure(encoding="utf-8", errors="backslashreplace")
+            except (ValueError, OSError):
+                pass
+
+
+_force_utf8_stdio()
+
 SUITES = ["test_core", "test_stability", "test_security",
           "test_guards_negative", "test_vendor", "test_mr_chain", "test_lib",
           "test_regression_audit", "test_wrapper", "test_native",

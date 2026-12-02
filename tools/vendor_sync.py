@@ -22,6 +22,26 @@ import json
 import sys
 from pathlib import Path
 
+
+def _force_utf8_stdio() -> None:
+    """Emit UTF-8 regardless of the console code page.
+
+    The report this tool prints contains Chinese. A Windows runner's console is
+    cp1252, so print(json.dumps(...)) raises UnicodeEncodeError and the tool
+    exits 1 for a reason unrelated to vendor state. scripts/ gets this from
+    _common.emit(); this entry point does not import that module.
+    """
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            try:
+                reconfigure(encoding="utf-8", errors="backslashreplace")
+            except (ValueError, OSError):
+                pass
+
+
+_force_utf8_stdio()
+
 PKG = Path(__file__).resolve().parents[1]        # biostat-copilot/
 WORKSPACE = PKG.parent                            # 科研0.1/（开发时的上游所在）
 

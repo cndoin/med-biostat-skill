@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import json
 import math
+import os
 import subprocess
 import sys
 import tempfile
@@ -174,7 +175,8 @@ class TestNativeParity(unittest.TestCase):
         cp = subprocess.run(
             [sys.executable, str(PKG / "tools" / "native_accel.py"),
              "official", "--", "--help"],
-            capture_output=True, text=True, encoding="utf-8", errors="replace")
+            capture_output=True, text=True, encoding="utf-8", errors="replace",
+                            env={**os.environ, "PYTHONIOENCODING": "utf-8"})
         self.assertEqual(cp.returncode, 0,
                          f"透传入口被拒：{cp.stdout[:200]}{cp.stderr[:200]}")
         self.assertIn("Usage", cp.stdout, "透传未真正调到二进制")

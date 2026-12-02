@@ -29,6 +29,27 @@ import sys
 import time
 from pathlib import Path
 
+
+def _force_utf8_stdio() -> None:
+    """Emit UTF-8 regardless of the console code page.
+
+    This pipeline prints its manifest and its failure envelope with a bare
+    print(json.dumps(...)), which bypasses _common.emit(). On a Windows runner
+    the console is cp1252 and the Chinese in those documents raises
+    UnicodeEncodeError, so the process dies while reporting an error — the
+    hardest kind of failure to read.
+    """
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            try:
+                reconfigure(encoding="utf-8", errors="backslashreplace")
+            except (ValueError, OSError):
+                pass
+
+
+_force_utf8_stdio()
+
 PKG = Path(__file__).resolve().parents[1]
 SCRIPTS = PKG / "scripts"
 PY = sys.executable
