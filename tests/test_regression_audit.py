@@ -94,11 +94,17 @@ class TestCIndexRegression(unittest.TestCase):
 
 
 # ============================================================ P0-2 roc_auc
-@unittest.skipUnless(H.has("numpy"),
-                     "vendor.engines 需要 numpy（当前测试进程没有；"
+@unittest.skipUnless(H.has("numpy") and H.has("pandas") and H.has("scipy"),
+                     "vendor.engines.modeling 顶层 import numpy/pandas/scipy 三件套"
+                     "（当前测试进程缺其中至少一件；"
                      "请用带科学栈的解释器运行 run_all.py，或设 BIOSTAT_SCI_PYTHON）")
 class TestRocAucRegression(unittest.TestCase):
-    """vendor/engines/modeling.py roc_curve：并列分数时折点左移，AUC 高估。"""
+    """vendor/engines/modeling.py roc_curve：并列分数时折点左移，AUC 高估。
+
+    门禁原先只查 numpy，但 modeling.py 顶层还有 `from scipy import stats`：
+    有 numpy 无 scipy 的解释器会放行本类，然后在 import 处抛
+    ModuleNotFoundError —— 那是 ERROR 而不是 skip。门禁必须与模块真实依赖一致。
+    """
 
     def test_minimal_tie_case(self):
         from vendor.engines import modeling as md

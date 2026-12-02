@@ -42,8 +42,15 @@ try:
 except Exception:  # pragma: no cover - 极端情况
     HAS_NUMPY = HAS_PANDAS = HAS_SCIPY = False
 
-# Tier 1 科学栈就绪 = numpy + pandas（scipy 为增强，缺则部分功能降级）
-SCI_STACK_READY = bool(HAS_NUMPY and HAS_PANDAS)
+# Tier 1 科学栈就绪 = numpy + pandas + scipy。
+#
+# 为什么 scipy 是**必需**而不是「增强」：8 个 Tier1 引擎里 7 个在模块顶层
+# `from scipy import stats`（survival 另需 statsmodels 的 PHReg，且是函数内
+# 惰性导入）。旧口径只查 numpy+pandas，于是在「有 numpy/pandas、无 scipy」
+# 的解释器里 tier1_sci_stack_ready=True —— 但下面整块 import 必然失败，
+# 结果 **所有** 8 个模块被报成不可用，连只依赖 numpy 的 svg_charts 也被连坐。
+# 门禁声明「齐备」而探测结果「全不可用」，这两件事同时为真就说明口径本身错了。
+SCI_STACK_READY = bool(HAS_NUMPY and HAS_PANDAS and HAS_SCIPY)
 
 # 真实导入成功的模块名集合（由下方条件导出填充）。
 # capabilities() 逐模块查它，而不是用 SCI_STACK_READY 一刀切。
@@ -57,27 +64,43 @@ from . import spec as spec                  # noqa: E402,F401
 stats = clinical = survival = differential = ptm = modeling = mr_coloc = svg_charts = None
 
 if SCI_STACK_READY:
-    try:
-        from .core import stats as stats            # noqa: F811
-        from .core import contract as contract      # noqa: F401
-        from .core import audit as audit            # noqa: F401
-        from .engines import clinical as clinical    # noqa: F811
-        from .engines import survival as survival    # noqa: F811
-        from .engines import differential as differential  # noqa: F811
-        from .engines import ptm as ptm              # noqa: F811
-        from .engines import modeling as modeling    # noqa: F811
-        from .engines import mr_coloc as mr_coloc    # noqa: F811
-        from .viz import svg_charts as svg_charts    # noqa: F811
-        # 记录真正可用的模块（含零依赖的两个）
-        _IMPORTED.update({"stats", "clinical", "survival", "differential",
-                          "ptm", "modeling", "mr_coloc", "svg_charts"})
-    except Exception as _e:  # noqa: BLE001
-        # 依赖在但引擎 import 失败 → 记录，不让整个包崩
-        _IMPORT_ERROR = repr(_e)
-    else:
-        _IMPORT_ERROR = None
+    # 逐模块独立 import，而不是一个 try 包住全部。
+    #
+    # 为什么必须拆开：任何一个引擎导入失败都会让**整块**失败，于是「A 缺依赖」
+    # 被报成「8 个全不可用」。svg_charts 只依赖 numpy，却因为 modeling 需要
+    # scipy 而被连坐报成不可用 —— 这正是本包注释里说的「能力误报」。
+    # 拆分后每个模块的可用性只由它自己的依赖决定，import_error 记录逐模块失败。
+    _IMPORT_ERRORS: dict = {}
+
+    def _load_engine(name: str, importer) -> None:
+        """导入一个引擎；失败只记录到 _IMPORT_ERRORS，不影响其余模块。"""
+        try:
+            mod = importer()
+        except Exception as _e:  # noqa: BLE001
+            _IMPORT_ERRORS[name] = repr(_e)
+            return
+        globals()[name] = mod
+        _IMPORTED.add(name)
+
+    # core：stats 是其余引擎的公共基础，缺它则下游模块自然导入失败并被逐个记录
+    _load_engine("stats", lambda: __import__(f"{__name__}.core.stats", fromlist=["stats"]))
+    for _n in ("contract", "audit"):
+        try:
+            __import__(f"{__name__}.core.{_n}", fromlist=[_n])
+        except Exception as _e:  # noqa: BLE001
+            _IMPORT_ERRORS[_n] = repr(_e)
+
+    _load_engine("clinical", lambda: __import__(f"{__name__}.engines.clinical", fromlist=["clinical"]))
+    _load_engine("survival", lambda: __import__(f"{__name__}.engines.survival", fromlist=["survival"]))
+    _load_engine("differential", lambda: __import__(f"{__name__}.engines.differential", fromlist=["differential"]))
+    _load_engine("ptm", lambda: __import__(f"{__name__}.engines.ptm", fromlist=["ptm"]))
+    _load_engine("modeling", lambda: __import__(f"{__name__}.engines.modeling", fromlist=["modeling"]))
+    _load_engine("mr_coloc", lambda: __import__(f"{__name__}.engines.mr_coloc", fromlist=["mr_coloc"]))
+    _load_engine("svg_charts", lambda: __import__(f"{__name__}.viz.svg_charts", fromlist=["svg_charts"]))
 else:
-    _IMPORT_ERROR = None
+    # 科学栈未就绪：所有 Tier1 模块保持 None，capabilities() 逐项报 False。
+    # 不抛错 —— Tier 0 必须照常可用。
+    _IMPORT_ERRORS = {}
 
 
 def capabilities() -> dict:
@@ -97,6 +120,8 @@ def capabilities() -> dict:
             for name in ["stats", "clinical", "survival", "differential",
                          "ptm", "modeling", "mr_coloc", "svg_charts"]
         },
-        "import_error": _IMPORT_ERROR,
+        "import_error": (_IMPORT_ERRORS.get(sorted(_IMPORT_ERRORS)[0])
+                         if _IMPORT_ERRORS else None),
+        "import_errors": dict(_IMPORT_ERRORS),
         "install_hint": "pip install -r vendor/requirements.txt",
     }
