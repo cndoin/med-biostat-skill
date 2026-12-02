@@ -44,6 +44,27 @@ import json
 import sys
 from pathlib import Path
 
+
+def _force_utf8_stdio() -> None:
+    """Emit UTF-8 regardless of the console code page.
+
+    This tool's JSON contains Chinese. When a caller decodes with
+    encoding="utf-8" — which every test harness here does — a child that emits
+    in the console code page instead produces a stream the parent cannot decode,
+    and cp.stdout silently becomes None. Pinning the child to UTF-8 is what makes
+    the parent's decode correct.
+    """
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            try:
+                reconfigure(encoding="utf-8", errors="backslashreplace")
+            except (ValueError, OSError):
+                pass
+
+
+_force_utf8_stdio()
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 

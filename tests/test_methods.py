@@ -35,7 +35,9 @@ def _run(code: str, mods: tuple = HEAVY):
     if py is None:
         raise unittest.SkipTest(H.skip_reason_sci(mods))
     cp = subprocess.run([str(py), "-c", code], cwd=str(PKG),
-                        capture_output=True, text=True, timeout=600)
+                        capture_output=True, text=True, timeout=600,
+                        encoding="utf-8", errors="replace",
+                        env={**os.environ, "PYTHONIOENCODING": "utf-8"})
     if cp.returncode != 0:
         if "ModuleNotFoundError" in (cp.stderr or ""):
             raise unittest.SkipTest(

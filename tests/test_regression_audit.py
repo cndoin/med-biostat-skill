@@ -438,9 +438,11 @@ class TestMetaGates(unittest.TestCase):
         而不能只看退出码。
         """
         crash = subprocess.run([PY, "-c", "raise SystemExit(1)"],
-                              capture_output=True, text=True)
+                              capture_output=True, text=True,
+                              encoding="utf-8", errors="replace")
         real_crash = subprocess.run([PY, "-c", "1/0"],
-                                    capture_output=True, text=True)
+                                    capture_output=True, text=True,
+                                    encoding="utf-8", errors="replace")
         self.assertEqual(crash.returncode, real_crash.returncode)
         self.assertNotEqual(crash.stderr, real_crash.stderr,
                             "退出码相同但 stderr 不同 → 必须看 stderr")

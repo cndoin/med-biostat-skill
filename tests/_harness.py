@@ -14,12 +14,26 @@ PKG = Path(__file__).resolve().parents[1]
 SCRIPTS = PKG / "scripts"
 PY = sys.executable
 
+# Every subprocess these tests spawn prints Chinese. On a Windows runner the
+# console code page is cp1252, and `text=True` with no `encoding=` decodes the
+# child's output with that code page — which raises UnicodeDecodeError in the
+# reader thread and leaves `cp.stdout` as None. The tests then fail with
+# "'NoneType' object is not subscriptable" and the real cause is invisible.
+# Pin both ends: the child emits UTF-8, the parent decodes UTF-8.
+CHILD_ENV = {**os.environ, "PYTHONIOENCODING": "utf-8", "PYTHONUTF8": "1"}
+
+
+def run_text(cmd, **kw):
+    """subprocess.run with stdio pinned to UTF-8 on both sides."""
+    return subprocess.run(cmd, capture_output=True, text=True,
+                          encoding="utf-8", errors="replace",
+                          env=CHILD_ENV, **kw)
+
 
 def run(script: str, *args, timeout: int = 180):
     """运行 scripts/<script>，返回 (exit_code, stdout_json_or_None, stderr)。"""
     cmd = [PY, str(SCRIPTS / script), *[str(a) for a in args]]
-    cp = subprocess.run(cmd, capture_output=True, text=True,
-                        encoding="utf-8", errors="replace", timeout=timeout)
+    cp = run_text(cmd, timeout=timeout)
     data = None
     try:
         data = json.loads(cp.stdout)

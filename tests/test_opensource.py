@@ -40,7 +40,8 @@ def _run(code: str, mods: tuple = HEAVY):
     if py is None:
         raise unittest.SkipTest(H.skip_reason_sci(mods))
     cp = subprocess.run([str(py), "-c", code], cwd=str(PKG),
-                        capture_output=True, text=True, timeout=300)
+                        capture_output=True, text=True, timeout=300,
+                        encoding="utf-8", errors="replace", env=H.CHILD_ENV)
     if cp.returncode != 0:
         # 「缺依赖」与「算错了」必须区分：只有前者该跳过，后者是真失败。
         if "ModuleNotFoundError" in (cp.stderr or ""):
