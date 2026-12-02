@@ -337,7 +337,8 @@ class TestPipelineConfigValidation(unittest.TestCase):
         cp = subprocess.run(
             [PY, str(PKG / "pipeline" / "run_drug_target_mr.py"),
              "--config", str(cf), "--outdir", str(base / f"out_{name}"), "--json"],
-            capture_output=True, text=True, encoding="utf-8", errors="replace")
+            capture_output=True, text=True, encoding="utf-8", errors="replace",
+                            env=H.CHILD_ENV)
         H.assert_no_crash(cp.stderr, cp.returncode, "run_drug_target_mr.py")
         return cp.returncode, json.loads(cp.stdout)
 
@@ -439,10 +440,12 @@ class TestMetaGates(unittest.TestCase):
         """
         crash = subprocess.run([PY, "-c", "raise SystemExit(1)"],
                               capture_output=True, text=True,
-                              encoding="utf-8", errors="replace")
+                              encoding="utf-8", errors="replace",
+                            env=H.CHILD_ENV)
         real_crash = subprocess.run([PY, "-c", "1/0"],
                                     capture_output=True, text=True,
-                                    encoding="utf-8", errors="replace")
+                                    encoding="utf-8", errors="replace",
+                            env=H.CHILD_ENV)
         self.assertEqual(crash.returncode, real_crash.returncode)
         self.assertNotEqual(crash.stderr, real_crash.stderr,
                             "退出码相同但 stderr 不同 → 必须看 stderr")

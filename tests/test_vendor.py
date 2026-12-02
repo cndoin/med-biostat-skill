@@ -35,7 +35,8 @@ class TestVendorDegradation(unittest.TestCase):
         cp = subprocess.run([sys.executable, "-c",
                              "import vendor; print('OK')"],
                             cwd=str(PKG), capture_output=True, text=True,
-                            encoding="utf-8", errors="replace")
+                            encoding="utf-8", errors="replace",
+                            env=H.CHILD_ENV)
         self.assertEqual(cp.returncode, 0, cp.stderr)
         self.assertIn("OK", cp.stdout)
 
@@ -153,7 +154,8 @@ class TestVendorTier1(unittest.TestCase):
         )
         cp = subprocess.run([str(self.py), "-c", code], cwd=str(PKG),
                             capture_output=True, text=True,
-                            encoding="utf-8", errors="replace")
+                            encoding="utf-8", errors="replace",
+                            env=H.CHILD_ENV)
         self.assertEqual(cp.returncode, 0, cp.stderr)
         self.assertIn("TIER1-OK", cp.stdout)
 
@@ -175,7 +177,8 @@ class TestVendorTier1(unittest.TestCase):
         )
         cp = subprocess.run([str(self.py), "-c", code], cwd=str(PKG),
                             capture_output=True, text=True,
-                            encoding="utf-8", errors="replace")
+                            encoding="utf-8", errors="replace",
+                            env=H.CHILD_ENV)
         self.assertEqual(cp.returncode, 0, cp.stderr)
         self.assertIn("IVW_BETA_NEAR_HALF True", cp.stdout)
         for m in ("IVW", "MR-Egger", "加权中位数"):

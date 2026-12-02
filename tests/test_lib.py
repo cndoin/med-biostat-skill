@@ -30,7 +30,8 @@ class TestLibIncrement(unittest.TestCase):
             self.skipTest(H.skip_reason_sci(("numpy",)))
         cp = subprocess.run([str(self.py), "-c", code], cwd=str(PKG),
                             capture_output=True, text=True,
-                            encoding="utf-8", errors="replace")
+                            encoding="utf-8", errors="replace",
+                            env=H.CHILD_ENV)
         self.assertEqual(cp.returncode, 0, cp.stderr)
         return cp.stdout
 
