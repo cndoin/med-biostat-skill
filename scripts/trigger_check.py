@@ -27,6 +27,26 @@ import re
 import sys
 from pathlib import Path
 
+
+def _force_utf8_stdio() -> None:
+    """Emit UTF-8 regardless of the console code page.
+
+    This script's summary line is Chinese. On a Windows runner the console is
+    cp1252, so print() raises UnicodeEncodeError and the check fails as if it had
+    found a problem. _common does this for the scripts that use its emit(); this
+    one prints directly, so it does it here.
+    """
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            try:
+                reconfigure(encoding="utf-8", errors="backslashreplace")
+            except (ValueError, OSError):
+                pass
+
+
+_force_utf8_stdio()
+
 PKG = Path(__file__).resolve().parents[1]
 DEFAULT_SKILL = PKG / "SKILL.md"
 
