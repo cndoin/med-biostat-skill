@@ -31,6 +31,27 @@ import subprocess
 import sys
 from pathlib import Path
 
+
+def _force_utf8_stdio() -> None:
+    """Emit UTF-8 regardless of the console code page.
+
+    Every JSON body this tool prints contains Chinese. A Windows runner's console
+    is cp1252, so print() raises UnicodeEncodeError and the tool exits 1 for a
+    reason that has nothing to do with the work it was asked to do. Scripts
+    under scripts/ get this via _common.emit(); the tools/ entry points do not
+    import that module, so they each need it.
+    """
+    for stream in (sys.stdout, sys.stderr):
+        reconfigure = getattr(stream, "reconfigure", None)
+        if reconfigure is not None:
+            try:
+                reconfigure(encoding="utf-8", errors="backslashreplace")
+            except (ValueError, OSError):
+                pass
+
+
+_force_utf8_stdio()
+
 # 隔离安装根目录（**在 skill 目录之外**，绝不随 skill 分发）
 TOOLS_ROOT = Path(os.environ.get("BIOSTAT_TOOLS_ROOT", Path.home() / ".biostat-copilot" / "tools"))
 
