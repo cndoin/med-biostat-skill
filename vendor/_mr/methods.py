@@ -18,6 +18,8 @@ References:
     Genetic Variants in Causal Estimation. Chapman & Hall/CRC.
 """
 
+from __future__ import annotations
+
 from typing import Any
 
 import numpy as np
