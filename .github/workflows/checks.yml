@@ -68,6 +68,15 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
         python: ["3.9", "3.10", "3.12"]
+        exclude:
+          # setup-python has no 3.9 build for Ubuntu 26.04, which ubuntu-latest now resolves to.
+          # The manifest lists 3.9.25 only for 22.04 and 24.04, so the job failed before running any
+          # code. 3.9 still gets tested on the image that has it (below) and on macos/windows.
+          - os: ubuntu-latest
+            python: "3.9"
+        include:
+          - os: ubuntu-22.04
+            python: "3.9"
     steps:
       - uses: actions/checkout@v4
 
