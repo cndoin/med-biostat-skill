@@ -233,6 +233,31 @@ REWRITES = {
             "            name: (name in _IMPORTED)\n",
         ),
     ],
+    # Python 3.9: `X | None` in a signature is evaluated when the function is defined, and 3.9 has no
+    # type.__or__, so these modules failed to import at all:
+    #   TypeError: unsupported operand type(s) for |: 'type' and 'NoneType'
+    # The future import makes annotations lazy, which is what the other seven files here already do.
+    # Inserted after the module docstring so the docstring stays the module's __doc__.
+    "vendor/_mr/methods.py": [
+        (
+            '    Genetic Variants in Causal Estimation. Chapman & Hall/CRC.\n"""\n',
+            '    Genetic Variants in Causal Estimation. Chapman & Hall/CRC.\n"""\n'
+            "from __future__ import annotations\n",
+        ),
+    ],
+    "vendor/_mr/multivariable.py": [
+        (
+            'correlated or share genetic architecture.\n"""\n',
+            'correlated or share genetic architecture.\n"""\n'
+            "from __future__ import annotations\n",
+        ),
+    ],
+    "vendor/_mr/sensitivity.py": [
+        (
+            '- Pleiotropy tests\n"""\n',
+            '- Pleiotropy tests\n"""\n' "from __future__ import annotations\n",
+        ),
+    ],
 }
 
 
