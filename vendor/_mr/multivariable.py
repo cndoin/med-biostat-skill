@@ -14,6 +14,8 @@ This addresses the limitation of univariable MR when exposures are
 correlated or share genetic architecture.
 """
 
+from __future__ import annotations
+
 from typing import Any
 
 import numpy as np
