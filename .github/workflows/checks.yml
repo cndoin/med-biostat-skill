@@ -111,7 +111,7 @@ jobs:
       - name: Test the verification gate
         run: python3 benchmarks/lung/test_gate.py
       - name: Run all required comparisons and negative cases
-        run: docker compose -f benchmarks/lung/compose.yaml run --rm --build lung
+        run: sh evaluations/survival/run.sh
       - name: Verify published outputs
         working-directory: benchmarks/lung
         run: |
@@ -131,7 +131,7 @@ jobs:
               if not (OUT / name).stat().st_size:
                   raise SystemExit(f"Empty {name}")
           PY
-          sha256sum out/{report.md,results.json,km.svg}
+          sha256sum out/{report.md,results.json,km.svg,compute.json}
       - name: Preserve the report and diagnostics
         if: always()
         uses: actions/upload-artifact@v4
