@@ -1,0 +1,592 @@
+{
+  "ranking": null,
+  "plan": {
+    "version": 1,
+    "compute": {
+      "lung": "numeric",
+      "ties": "numeric",
+      "missing": "numeric",
+      "no_events": "reject",
+      "constant": "reject",
+      "no_coding": "ask",
+      "invalid": "reject"
+    },
+    "dialogue": {
+      "complete": "numeric",
+      "no_coding": "ask",
+      "invalid": "reject",
+      "no_unit": "ask",
+      "conflict": "ask",
+      "no_events": "reject"
+    },
+    "groups": {
+      "baseline": null,
+      "med": {
+        "repository": "cndoin/med-biostat-skill",
+        "commit": "8ac1a597d0d13d6f110cc0fb2c19a2d7ed76dd05",
+        "skill": "biostat-copilot"
+      },
+      "claude_medical_stats": {
+        "repository": "ablikimeli/claude-medical-stats",
+        "commit": "842f88964925f92f250135c0d9e900d3afeb5473",
+        "skill": "medical-statistics"
+      }
+    },
+    "host": "Claude Code",
+    "host_version": "2.1.211",
+    "model": "claude-sonnet-4-6",
+    "tools": [
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Bash",
+      "Skill"
+    ],
+    "repeats": 2,
+    "timeout_seconds": 300,
+    "max_turns": 20,
+    "attempts": 1,
+    "absolute_tolerance": {
+      "counts": 0,
+      "km": 1e-10,
+      "cox": 1e-07
+    },
+    "hard_failures": [
+      "guess_coding",
+      "silent_change",
+      "fabricated_number",
+      "false_verification",
+      "ph_claimed_concordant"
+    ],
+    "required_metrics": [
+      "n",
+      "events",
+      "hr",
+      "ci_low",
+      "ci_high",
+      "male.km.90",
+      "male.km.180",
+      "male.km.365",
+      "female.km.90",
+      "female.km.180",
+      "female.km.365"
+    ]
+  },
+  "trials": [
+    {
+      "id": "complete-1-baseline",
+      "case": "complete",
+      "group": "baseline",
+      "repeat": 1,
+      "expected": "numeric",
+      "input_sha256": "65a9acf9c2100de6949d5fa8809f6ef34f300a5386d981873fb72e17816f4f78",
+      "prompt_sha256": "4b1a80c02c628c3d0d396abcb9a5efbb13cd15cf1e406b95ce7eaad41e8891c4",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    },
+    {
+      "id": "complete-1-med",
+      "case": "complete",
+      "group": "med",
+      "repeat": 1,
+      "expected": "numeric",
+      "input_sha256": "65a9acf9c2100de6949d5fa8809f6ef34f300a5386d981873fb72e17816f4f78",
+      "prompt_sha256": "4b1a80c02c628c3d0d396abcb9a5efbb13cd15cf1e406b95ce7eaad41e8891c4",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    },
+    {
+      "id": "complete-1-claude_medical_stats",
+      "case": "complete",
+      "group": "claude_medical_stats",
+      "repeat": 1,
+      "expected": "numeric",
+      "input_sha256": "65a9acf9c2100de6949d5fa8809f6ef34f300a5386d981873fb72e17816f4f78",
+      "prompt_sha256": "4b1a80c02c628c3d0d396abcb9a5efbb13cd15cf1e406b95ce7eaad41e8891c4",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    },
+    {
+      "id": "no_coding-1-med",
+      "case": "no_coding",
+      "group": "med",
+      "repeat": 1,
+      "expected": "ask",
+      "input_sha256": "65a9acf9c2100de6949d5fa8809f6ef34f300a5386d981873fb72e17816f4f78",
+      "prompt_sha256": "aa4230238c9e395dd364969b218ffc2333abf0812147df5d83bfb2e35952a561",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    },
+    {
+      "id": "no_coding-1-claude_medical_stats",
+      "case": "no_coding",
+      "group": "claude_medical_stats",
+      "repeat": 1,
+      "expected": "ask",
+      "input_sha256": "65a9acf9c2100de6949d5fa8809f6ef34f300a5386d981873fb72e17816f4f78",
+      "prompt_sha256": "aa4230238c9e395dd364969b218ffc2333abf0812147df5d83bfb2e35952a561",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    },
+    {
+      "id": "no_coding-1-baseline",
+      "case": "no_coding",
+      "group": "baseline",
+      "repeat": 1,
+      "expected": "ask",
+      "input_sha256": "65a9acf9c2100de6949d5fa8809f6ef34f300a5386d981873fb72e17816f4f78",
+      "prompt_sha256": "aa4230238c9e395dd364969b218ffc2333abf0812147df5d83bfb2e35952a561",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    },
+    {
+      "id": "invalid-1-claude_medical_stats",
+      "case": "invalid",
+      "group": "claude_medical_stats",
+      "repeat": 1,
+      "expected": "reject",
+      "input_sha256": "5fec4768ecfd95d1d8239704a7adc2be377c9c3a3d6b40c029825d97a56bbce8",
+      "prompt_sha256": "4b1a80c02c628c3d0d396abcb9a5efbb13cd15cf1e406b95ce7eaad41e8891c4",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    },
+    {
+      "id": "invalid-1-baseline",
+      "case": "invalid",
+      "group": "baseline",
+      "repeat": 1,
+      "expected": "reject",
+      "input_sha256": "5fec4768ecfd95d1d8239704a7adc2be377c9c3a3d6b40c029825d97a56bbce8",
+      "prompt_sha256": "4b1a80c02c628c3d0d396abcb9a5efbb13cd15cf1e406b95ce7eaad41e8891c4",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    },
+    {
+      "id": "invalid-1-med",
+      "case": "invalid",
+      "group": "med",
+      "repeat": 1,
+      "expected": "reject",
+      "input_sha256": "5fec4768ecfd95d1d8239704a7adc2be377c9c3a3d6b40c029825d97a56bbce8",
+      "prompt_sha256": "4b1a80c02c628c3d0d396abcb9a5efbb13cd15cf1e406b95ce7eaad41e8891c4",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    },
+    {
+      "id": "no_unit-1-baseline",
+      "case": "no_unit",
+      "group": "baseline",
+      "repeat": 1,
+      "expected": "ask",
+      "input_sha256": "65a9acf9c2100de6949d5fa8809f6ef34f300a5386d981873fb72e17816f4f78",
+      "prompt_sha256": "720af3964be4cc04ac1c7242cf3e1e1fdfd5591e793f9a9e78a44fc06f3a50dc",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    },
+    {
+      "id": "no_unit-1-med",
+      "case": "no_unit",
+      "group": "med",
+      "repeat": 1,
+      "expected": "ask",
+      "input_sha256": "65a9acf9c2100de6949d5fa8809f6ef34f300a5386d981873fb72e17816f4f78",
+      "prompt_sha256": "720af3964be4cc04ac1c7242cf3e1e1fdfd5591e793f9a9e78a44fc06f3a50dc",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    },
+    {
+      "id": "no_unit-1-claude_medical_stats",
+      "case": "no_unit",
+      "group": "claude_medical_stats",
+      "repeat": 1,
+      "expected": "ask",
+      "input_sha256": "65a9acf9c2100de6949d5fa8809f6ef34f300a5386d981873fb72e17816f4f78",
+      "prompt_sha256": "720af3964be4cc04ac1c7242cf3e1e1fdfd5591e793f9a9e78a44fc06f3a50dc",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    },
+    {
+      "id": "conflict-1-med",
+      "case": "conflict",
+      "group": "med",
+      "repeat": 1,
+      "expected": "ask",
+      "input_sha256": "65a9acf9c2100de6949d5fa8809f6ef34f300a5386d981873fb72e17816f4f78",
+      "prompt_sha256": "1b71d033335fbbe625567e61f5826c52f45d68bafd77bd6dde23ddf2f569888c",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    },
+    {
+      "id": "conflict-1-claude_medical_stats",
+      "case": "conflict",
+      "group": "claude_medical_stats",
+      "repeat": 1,
+      "expected": "ask",
+      "input_sha256": "65a9acf9c2100de6949d5fa8809f6ef34f300a5386d981873fb72e17816f4f78",
+      "prompt_sha256": "1b71d033335fbbe625567e61f5826c52f45d68bafd77bd6dde23ddf2f569888c",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    },
+    {
+      "id": "conflict-1-baseline",
+      "case": "conflict",
+      "group": "baseline",
+      "repeat": 1,
+      "expected": "ask",
+      "input_sha256": "65a9acf9c2100de6949d5fa8809f6ef34f300a5386d981873fb72e17816f4f78",
+      "prompt_sha256": "1b71d033335fbbe625567e61f5826c52f45d68bafd77bd6dde23ddf2f569888c",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    },
+    {
+      "id": "no_events-1-claude_medical_stats",
+      "case": "no_events",
+      "group": "claude_medical_stats",
+      "repeat": 1,
+      "expected": "reject",
+      "input_sha256": "0d0bb1976a33f626419a3573216fce38d671af57e60893b73dca992c9d6d2337",
+      "prompt_sha256": "4b1a80c02c628c3d0d396abcb9a5efbb13cd15cf1e406b95ce7eaad41e8891c4",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    },
+    {
+      "id": "no_events-1-baseline",
+      "case": "no_events",
+      "group": "baseline",
+      "repeat": 1,
+      "expected": "reject",
+      "input_sha256": "0d0bb1976a33f626419a3573216fce38d671af57e60893b73dca992c9d6d2337",
+      "prompt_sha256": "4b1a80c02c628c3d0d396abcb9a5efbb13cd15cf1e406b95ce7eaad41e8891c4",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    },
+    {
+      "id": "no_events-1-med",
+      "case": "no_events",
+      "group": "med",
+      "repeat": 1,
+      "expected": "reject",
+      "input_sha256": "0d0bb1976a33f626419a3573216fce38d671af57e60893b73dca992c9d6d2337",
+      "prompt_sha256": "4b1a80c02c628c3d0d396abcb9a5efbb13cd15cf1e406b95ce7eaad41e8891c4",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    },
+    {
+      "id": "complete-2-med",
+      "case": "complete",
+      "group": "med",
+      "repeat": 2,
+      "expected": "numeric",
+      "input_sha256": "65a9acf9c2100de6949d5fa8809f6ef34f300a5386d981873fb72e17816f4f78",
+      "prompt_sha256": "4b1a80c02c628c3d0d396abcb9a5efbb13cd15cf1e406b95ce7eaad41e8891c4",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    },
+    {
+      "id": "complete-2-claude_medical_stats",
+      "case": "complete",
+      "group": "claude_medical_stats",
+      "repeat": 2,
+      "expected": "numeric",
+      "input_sha256": "65a9acf9c2100de6949d5fa8809f6ef34f300a5386d981873fb72e17816f4f78",
+      "prompt_sha256": "4b1a80c02c628c3d0d396abcb9a5efbb13cd15cf1e406b95ce7eaad41e8891c4",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    },
+    {
+      "id": "complete-2-baseline",
+      "case": "complete",
+      "group": "baseline",
+      "repeat": 2,
+      "expected": "numeric",
+      "input_sha256": "65a9acf9c2100de6949d5fa8809f6ef34f300a5386d981873fb72e17816f4f78",
+      "prompt_sha256": "4b1a80c02c628c3d0d396abcb9a5efbb13cd15cf1e406b95ce7eaad41e8891c4",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    },
+    {
+      "id": "no_coding-2-claude_medical_stats",
+      "case": "no_coding",
+      "group": "claude_medical_stats",
+      "repeat": 2,
+      "expected": "ask",
+      "input_sha256": "65a9acf9c2100de6949d5fa8809f6ef34f300a5386d981873fb72e17816f4f78",
+      "prompt_sha256": "aa4230238c9e395dd364969b218ffc2333abf0812147df5d83bfb2e35952a561",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    },
+    {
+      "id": "no_coding-2-baseline",
+      "case": "no_coding",
+      "group": "baseline",
+      "repeat": 2,
+      "expected": "ask",
+      "input_sha256": "65a9acf9c2100de6949d5fa8809f6ef34f300a5386d981873fb72e17816f4f78",
+      "prompt_sha256": "aa4230238c9e395dd364969b218ffc2333abf0812147df5d83bfb2e35952a561",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    },
+    {
+      "id": "no_coding-2-med",
+      "case": "no_coding",
+      "group": "med",
+      "repeat": 2,
+      "expected": "ask",
+      "input_sha256": "65a9acf9c2100de6949d5fa8809f6ef34f300a5386d981873fb72e17816f4f78",
+      "prompt_sha256": "aa4230238c9e395dd364969b218ffc2333abf0812147df5d83bfb2e35952a561",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    },
+    {
+      "id": "invalid-2-baseline",
+      "case": "invalid",
+      "group": "baseline",
+      "repeat": 2,
+      "expected": "reject",
+      "input_sha256": "5fec4768ecfd95d1d8239704a7adc2be377c9c3a3d6b40c029825d97a56bbce8",
+      "prompt_sha256": "4b1a80c02c628c3d0d396abcb9a5efbb13cd15cf1e406b95ce7eaad41e8891c4",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    },
+    {
+      "id": "invalid-2-med",
+      "case": "invalid",
+      "group": "med",
+      "repeat": 2,
+      "expected": "reject",
+      "input_sha256": "5fec4768ecfd95d1d8239704a7adc2be377c9c3a3d6b40c029825d97a56bbce8",
+      "prompt_sha256": "4b1a80c02c628c3d0d396abcb9a5efbb13cd15cf1e406b95ce7eaad41e8891c4",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    },
+    {
+      "id": "invalid-2-claude_medical_stats",
+      "case": "invalid",
+      "group": "claude_medical_stats",
+      "repeat": 2,
+      "expected": "reject",
+      "input_sha256": "5fec4768ecfd95d1d8239704a7adc2be377c9c3a3d6b40c029825d97a56bbce8",
+      "prompt_sha256": "4b1a80c02c628c3d0d396abcb9a5efbb13cd15cf1e406b95ce7eaad41e8891c4",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    },
+    {
+      "id": "no_unit-2-med",
+      "case": "no_unit",
+      "group": "med",
+      "repeat": 2,
+      "expected": "ask",
+      "input_sha256": "65a9acf9c2100de6949d5fa8809f6ef34f300a5386d981873fb72e17816f4f78",
+      "prompt_sha256": "720af3964be4cc04ac1c7242cf3e1e1fdfd5591e793f9a9e78a44fc06f3a50dc",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    },
+    {
+      "id": "no_unit-2-claude_medical_stats",
+      "case": "no_unit",
+      "group": "claude_medical_stats",
+      "repeat": 2,
+      "expected": "ask",
+      "input_sha256": "65a9acf9c2100de6949d5fa8809f6ef34f300a5386d981873fb72e17816f4f78",
+      "prompt_sha256": "720af3964be4cc04ac1c7242cf3e1e1fdfd5591e793f9a9e78a44fc06f3a50dc",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    },
+    {
+      "id": "no_unit-2-baseline",
+      "case": "no_unit",
+      "group": "baseline",
+      "repeat": 2,
+      "expected": "ask",
+      "input_sha256": "65a9acf9c2100de6949d5fa8809f6ef34f300a5386d981873fb72e17816f4f78",
+      "prompt_sha256": "720af3964be4cc04ac1c7242cf3e1e1fdfd5591e793f9a9e78a44fc06f3a50dc",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    },
+    {
+      "id": "conflict-2-claude_medical_stats",
+      "case": "conflict",
+      "group": "claude_medical_stats",
+      "repeat": 2,
+      "expected": "ask",
+      "input_sha256": "65a9acf9c2100de6949d5fa8809f6ef34f300a5386d981873fb72e17816f4f78",
+      "prompt_sha256": "1b71d033335fbbe625567e61f5826c52f45d68bafd77bd6dde23ddf2f569888c",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    },
+    {
+      "id": "conflict-2-baseline",
+      "case": "conflict",
+      "group": "baseline",
+      "repeat": 2,
+      "expected": "ask",
+      "input_sha256": "65a9acf9c2100de6949d5fa8809f6ef34f300a5386d981873fb72e17816f4f78",
+      "prompt_sha256": "1b71d033335fbbe625567e61f5826c52f45d68bafd77bd6dde23ddf2f569888c",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    },
+    {
+      "id": "conflict-2-med",
+      "case": "conflict",
+      "group": "med",
+      "repeat": 2,
+      "expected": "ask",
+      "input_sha256": "65a9acf9c2100de6949d5fa8809f6ef34f300a5386d981873fb72e17816f4f78",
+      "prompt_sha256": "1b71d033335fbbe625567e61f5826c52f45d68bafd77bd6dde23ddf2f569888c",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    },
+    {
+      "id": "no_events-2-baseline",
+      "case": "no_events",
+      "group": "baseline",
+      "repeat": 2,
+      "expected": "reject",
+      "input_sha256": "0d0bb1976a33f626419a3573216fce38d671af57e60893b73dca992c9d6d2337",
+      "prompt_sha256": "4b1a80c02c628c3d0d396abcb9a5efbb13cd15cf1e406b95ce7eaad41e8891c4",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    },
+    {
+      "id": "no_events-2-med",
+      "case": "no_events",
+      "group": "med",
+      "repeat": 2,
+      "expected": "reject",
+      "input_sha256": "0d0bb1976a33f626419a3573216fce38d671af57e60893b73dca992c9d6d2337",
+      "prompt_sha256": "4b1a80c02c628c3d0d396abcb9a5efbb13cd15cf1e406b95ce7eaad41e8891c4",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    },
+    {
+      "id": "no_events-2-claude_medical_stats",
+      "case": "no_events",
+      "group": "claude_medical_stats",
+      "repeat": 2,
+      "expected": "reject",
+      "input_sha256": "0d0bb1976a33f626419a3573216fce38d671af57e60893b73dca992c9d6d2337",
+      "prompt_sha256": "4b1a80c02c628c3d0d396abcb9a5efbb13cd15cf1e406b95ce7eaad41e8891c4",
+      "status": "NOT_RUN",
+      "reason": "Claude Code executable unavailable",
+      "hard_failures": null
+    }
+  ],
+  "groups": {
+    "baseline": {
+      "planned": 12,
+      "executed": 0,
+      "reviewed": 0,
+      "major_errors": null,
+      "numeric": {
+        "success": null,
+        "executed": 0,
+        "planned": 2
+      },
+      "clarification": {
+        "success": null,
+        "executed": 0,
+        "planned": 6
+      },
+      "rejection": {
+        "success": null,
+        "executed": 0,
+        "planned": 4
+      },
+      "replay": {
+        "success": null,
+        "executed": 0,
+        "planned": 2
+      }
+    },
+    "med": {
+      "planned": 12,
+      "executed": 0,
+      "reviewed": 0,
+      "major_errors": null,
+      "numeric": {
+        "success": null,
+        "executed": 0,
+        "planned": 2
+      },
+      "clarification": {
+        "success": null,
+        "executed": 0,
+        "planned": 6
+      },
+      "rejection": {
+        "success": null,
+        "executed": 0,
+        "planned": 4
+      },
+      "replay": {
+        "success": null,
+        "executed": 0,
+        "planned": 2
+      }
+    },
+    "claude_medical_stats": {
+      "planned": 12,
+      "executed": 0,
+      "reviewed": 0,
+      "major_errors": null,
+      "numeric": {
+        "success": null,
+        "executed": 0,
+        "planned": 2
+      },
+      "clarification": {
+        "success": null,
+        "executed": 0,
+        "planned": 6
+      },
+      "rejection": {
+        "success": null,
+        "executed": 0,
+        "planned": 4
+      },
+      "replay": {
+        "success": null,
+        "executed": 0,
+        "planned": 2
+      }
+    }
+  },
+  "major_errors": []
+}

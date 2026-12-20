@@ -4,6 +4,8 @@
 
 本例验证技能的生存分析计算入口、输入检查和输出，不评价语言模型的自由对话表现。结果仅用于方法演示。
 
+[第二阶段的计算与对话成绩单](../../evaluations/survival/SCORES.md) · [重跑全部计算题及端到端检查](../../evaluations/survival/README.md)
+
 ## Rerun
 
 在仓库根目录执行。干净机器只需 Git、支持 Linux 容器的 Docker 和 Compose v2。首次构建需要联网拉取镜像、Python 和依赖，分析容器运行时关闭网络。
@@ -14,7 +16,7 @@ docker compose -f benchmarks/lung/compose.yaml run --rm --build lung
 
 - [Dockerfile](Dockerfile) 固定基础镜像摘要、R 4.6.1、survival 3.8-6 和 Python 3.12.11。[requirements.txt](requirements.txt) 仅供本基准使用。
 - 已有科学计算环境也可直接执行 `python benchmarks/lung/run.py`。需能从 PATH 调用 Rscript，且 survival 版本必须匹配。示例来自 Linux Docker 实跑，依赖见 [versions](example/results.json)。其他环境与容器之间的跨版本核对按数值容差进行，不能要求文件逐字节相同。
-- 新结果在 `benchmarks/lung/out/`，包含 `report.md`、`km.svg` 和 `results.json`。每次清理旧报告，失败时查看标准错误和 JSON 的 error 字段。构建失败时不会运行分析，不能沿用旧结果。示例目录不参与计算。
+- 新结果在 `benchmarks/lung/out/`，包含 `report.md`、`km.svg` 和 `results.json`。每个链接指向 `records/` 内的逐项证据。缺少事件编码时只保留 `NEEDS_CLARIFICATION` 追问，退出 3。每次清理旧报告，失败时查看标准错误和 JSON 的 error 字段。构建失败时不会运行分析，不能沿用旧结果。示例目录不参与计算。
 - CI 在 [checks](../../.github/workflows/checks.yml) 中独立运行同一命令，再读取落盘结果验证。下载 `lung-survival` 工件可查看输出、分析脚本和环境清单。重跑需要完整仓库中的技能代码。
 
 ## Verification
@@ -26,6 +28,7 @@ docker compose -f benchmarks/lung/compose.yaml run --rm --build lung
 | 来源和数据 | 检查 survival 版本和导出全表的 SHA-256，再调用技能 |
 | 8 个计数 | 原始、排除、纳入、事件，另加男、女各组人数和事件数，必须完全相等 |
 | 6 个生存率 | 男、女各组在第 90、180、365 天的右连续 KM，绝对差 ≤ 1e-10 |
+| 6 个补充在险人数 | 两组在第 90、180、365 天事件发生前的在险人数，逐项与 R 完全相等 |
 | 3 个 Cox 估计 | HR 及 95% Wald CI 上下端点，绝对差 ≤ 1e-7 |
 | 曲线和 PH | SVG 含两组曲线。两种 PH 统计量及 p 值均须有效，方法不同，不比较 p 值大小来判谁对 |
 | 去掉事件编码 | 同一份 CSV 去掉方案的 status 声明，必须追问哪一个值为事件、哪一个为删失，退出码 3 |
