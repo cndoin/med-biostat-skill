@@ -16,6 +16,8 @@
 
 [English](README.md) · **简体中文** · [日本語](README.ja.md)
 
+**肺癌生存分析基准** · [看示例报告](benchmarks/lung/example/report.md) · [本地重跑](benchmarks/lung/README.md#rerun) · [怎么看验证结果](benchmarks/lung/README.md#verification)
+
 [快速开始](#快速开始) · [分析法总览](#分析法总览) · [装进你的 AI 助手](#装进你的-ai-助手) · [许可证](#许可证)
 
 </div>

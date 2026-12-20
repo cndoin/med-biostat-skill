@@ -1,9 +1,8 @@
-FROM rocker/r-ver:4.6.1
-COPY --from=ghcr.io/astral-sh/uv:0.8.22 /uv /usr/local/bin/uv
+FROM rocker/r-ver:4.6.1@sha256:780bc87219250a6dfffef6c812999731986fd94d8d5f7e572d1157c923d1b4bb
+COPY --from=ghcr.io/astral-sh/uv:0.8.22@sha256:9874eb7afe5ca16c363fe80b294fe700e460df29a55532bbfea234a0f12eddb1 /uv /usr/local/bin/uv
 WORKDIR /project
-# Prefer the recommended package bundled with R. Never substitute a newer dataset.
-RUN Rscript --vanilla -e 'if (!identical(packageDescription("survival")$Version, "3.8-6")) install.packages("https://cran.r-project.org/src/contrib/Archive/survival/survival_3.8-6.tar.gz", repos=NULL, type="source")' \
- && Rscript --vanilla -e 'stopifnot(packageDescription("survival")$Version == "3.8-6")'
+# Check the recommended package in the pinned R image before installing Python.
+RUN Rscript --vanilla -e 'stopifnot(packageDescription("survival")$Version == "3.8-6")'
 COPY benchmarks/lung/requirements.txt /tmp/requirements.txt
 RUN uv venv --python 3.12.11 /opt/venv \
  && uv pip install --python /opt/venv/bin/python --only-binary :all: -r /tmp/requirements.txt

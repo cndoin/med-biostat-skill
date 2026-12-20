@@ -16,6 +16,8 @@
 
 **English** · [简体中文](README.zh-CN.md) · [日本語](README.ja.md)
 
+**Lung survival benchmark** · [Example report](benchmarks/lung/example/report.md) · [Rerun locally](benchmarks/lung/README.md#rerun) · [Read the checks](benchmarks/lung/README.md#verification)
+
 [Quick start](#quick-start) · [Analysis methods](#analysis-methods) · [Install into your agent](#install-into-your-ai-agent) · [License](#license)
 
 </div>

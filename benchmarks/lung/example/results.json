@@ -1,0 +1,238 @@
+{
+  "status": "PASS",
+  "protocol": {
+    "dataset": "survival::lung",
+    "version": "3.8-6",
+    "source": "https://stat.ethz.ch/R-manual/R-devel/library/survival/html/lung.html",
+    "sha256": "ea61338248db07c75e7922e01df02e9928e7e150c67d6a027eec29df61bf4908",
+    "time_unit": "days",
+    "status": {
+      "censored": 1,
+      "event": 2
+    },
+    "sex": {
+      "male": 1,
+      "female": 2
+    },
+    "complete_cases": [
+      "time",
+      "status",
+      "sex"
+    ],
+    "km_days": [
+      90,
+      180,
+      365
+    ],
+    "formula": "Surv(time, event) ~ female",
+    "ties": "breslow",
+    "ci": "95% Wald, exp(beta +/- 1.96 * SE)",
+    "absolute_tolerance": {
+      "counts": 0,
+      "km": 1e-10,
+      "cox": 1e-07
+    },
+    "ph": {
+      "skill": "Spearman correlation of event time and Schoenfeld residuals",
+      "R": "cox.zph(transform='km') score test",
+      "compare_p": false
+    }
+  },
+  "data_sha256": "ea61338248db07c75e7922e01df02e9928e7e150c67d6a027eec29df61bf4908",
+  "skill": {
+    "input": 228,
+    "excluded": 0,
+    "male.n": 138,
+    "male.events": 112,
+    "male.km.90": 0.8478260869565218,
+    "male.km.180": 0.6444650015417827,
+    "male.km.365": 0.33608783463937864,
+    "female.n": 90,
+    "female.events": 53,
+    "female.km.90": 0.9333333333333333,
+    "female.km.180": 0.8424017055877832,
+    "female.km.365": 0.5264630301859056,
+    "n": 228,
+    "events": 165,
+    "hr": 0.5883715888341272,
+    "ci_low": 0.4239791420255907,
+    "ci_high": 0.8165050877108957,
+    "ph_rho": -0.2710493536520251,
+    "ph_p": 0.0004293118254994118
+  },
+  "R": {
+    "input": 228.0,
+    "excluded": 0.0,
+    "n": 228.0,
+    "events": 165.0,
+    "hr": 0.588371590230542,
+    "ci_low": 0.42397914309003426,
+    "ci_high": 0.8165050895366883,
+    "ph_chisq": 2.852951570487996,
+    "ph_p": 0.09120635049405158,
+    "male.n": 138.0,
+    "male.events": 112.0,
+    "male.km.90": 0.8478260869565218,
+    "male.km.180": 0.6444650015417827,
+    "male.km.365": 0.33608783463937864,
+    "female.n": 90.0,
+    "female.events": 53.0,
+    "female.km.90": 0.9333333333333333,
+    "female.km.180": 0.8424017055877832,
+    "female.km.365": 0.5264630301859056
+  },
+  "versions": {
+    "python": "3.15.2",
+    "platform": "Windows",
+    "R": [
+      "R version 4.6.1 (2026-06-24 ucrt)",
+      "survival 3.8-6",
+      "Matrix 1.7-5"
+    ],
+    "numpy": "2.5.5",
+    "pandas": "2.3.3",
+    "scipy": "1.18.1",
+    "statsmodels": "0.15.0",
+    "packaging": "26.4",
+    "patsy": "1.0.3",
+    "python-dateutil": "4.0.0",
+    "pytz": "2026.6",
+    "tzdata": "2026.6",
+    "six": null
+  },
+  "checks": {
+    "input": {
+      "skill": 228,
+      "R": 228.0,
+      "abs_diff": 0.0,
+      "tolerance": 0,
+      "ok": true
+    },
+    "excluded": {
+      "skill": 0,
+      "R": 0.0,
+      "abs_diff": 0.0,
+      "tolerance": 0,
+      "ok": true
+    },
+    "n": {
+      "skill": 228,
+      "R": 228.0,
+      "abs_diff": 0.0,
+      "tolerance": 0,
+      "ok": true
+    },
+    "events": {
+      "skill": 165,
+      "R": 165.0,
+      "abs_diff": 0.0,
+      "tolerance": 0,
+      "ok": true
+    },
+    "male.n": {
+      "skill": 138,
+      "R": 138.0,
+      "abs_diff": 0.0,
+      "tolerance": 0,
+      "ok": true
+    },
+    "male.events": {
+      "skill": 112,
+      "R": 112.0,
+      "abs_diff": 0.0,
+      "tolerance": 0,
+      "ok": true
+    },
+    "female.n": {
+      "skill": 90,
+      "R": 90.0,
+      "abs_diff": 0.0,
+      "tolerance": 0,
+      "ok": true
+    },
+    "female.events": {
+      "skill": 53,
+      "R": 53.0,
+      "abs_diff": 0.0,
+      "tolerance": 0,
+      "ok": true
+    },
+    "male.km.90": {
+      "skill": 0.8478260869565218,
+      "R": 0.8478260869565218,
+      "abs_diff": 0.0,
+      "tolerance": 1e-10,
+      "ok": true
+    },
+    "male.km.180": {
+      "skill": 0.6444650015417827,
+      "R": 0.6444650015417827,
+      "abs_diff": 0.0,
+      "tolerance": 1e-10,
+      "ok": true
+    },
+    "male.km.365": {
+      "skill": 0.33608783463937864,
+      "R": 0.33608783463937864,
+      "abs_diff": 0.0,
+      "tolerance": 1e-10,
+      "ok": true
+    },
+    "female.km.90": {
+      "skill": 0.9333333333333333,
+      "R": 0.9333333333333333,
+      "abs_diff": 0.0,
+      "tolerance": 1e-10,
+      "ok": true
+    },
+    "female.km.180": {
+      "skill": 0.8424017055877832,
+      "R": 0.8424017055877832,
+      "abs_diff": 0.0,
+      "tolerance": 1e-10,
+      "ok": true
+    },
+    "female.km.365": {
+      "skill": 0.5264630301859056,
+      "R": 0.5264630301859056,
+      "abs_diff": 0.0,
+      "tolerance": 1e-10,
+      "ok": true
+    },
+    "hr": {
+      "skill": 0.5883715888341272,
+      "R": 0.588371590230542,
+      "abs_diff": 1.396414761600795e-09,
+      "tolerance": 1e-07,
+      "ok": true
+    },
+    "ci_low": {
+      "skill": 0.4239791420255907,
+      "R": 0.42397914309003426,
+      "abs_diff": 1.0644435333162505e-09,
+      "tolerance": 1e-07,
+      "ok": true
+    },
+    "ci_high": {
+      "skill": 0.8165050877108957,
+      "R": 0.8165050895366883,
+      "abs_diff": 1.8257926281961545e-09,
+      "tolerance": 1e-07,
+      "ok": true
+    }
+  },
+  "negative_tests": {
+    "missing_coding": {
+      "ok": true,
+      "exit_code": 3,
+      "state": "needs_clarification",
+      "message": "Which status code means event and which means censored?"
+    },
+    "invalid_status": {
+      "ok": true,
+      "exit_code": 2,
+      "state": "invalid_input",
+      "message": "status: unexpected value 9 at index 0, expected 1 (censored) or 2 (event)"
+    }
+  }
+}

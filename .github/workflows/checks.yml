@@ -112,10 +112,31 @@ jobs:
         run: python3 benchmarks/lung/test_gate.py
       - name: Run all required comparisons and negative cases
         run: docker compose -f benchmarks/lung/compose.yaml run --rm --build lung
+      - name: Verify published outputs
+        working-directory: benchmarks/lung
+        run: |
+          python3 - <<'PY'
+          import json
+          from run import OUT, compare, require_pass
+          result = json.loads((OUT / "results.json").read_text())
+          checks = compare(result["skill"], result["R"], result["protocol"])
+          require_pass(checks, result["negative_tests"])
+          if result["status"] != "PASS" or result["checks"] != checks:
+              raise SystemExit("Missing or inconsistent pass evidence")
+          for name in ("report.md", "km.svg"):
+              if not (OUT / name).stat().st_size:
+                  raise SystemExit(f"Empty {name}")
+          PY
       - name: Preserve the report and diagnostics
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: lung-survival
-          path: benchmarks/lung/out/
+          path: |
+            benchmarks/lung/out/
+            benchmarks/lung/*.py
+            benchmarks/lung/*.R
+            benchmarks/lung/protocol.json
+            benchmarks/lung/requirements.txt
+            benchmarks/lung/README.md
           if-no-files-found: error

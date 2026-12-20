@@ -16,6 +16,8 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md) · **日本語**
 
+**肺がん生存分析ベンチマーク** · [レポート例](benchmarks/lung/example/report.md) · [ローカルで再実行](benchmarks/lung/README.md#rerun) · [検証結果の見方](benchmarks/lung/README.md#verification)
+
 [クイックスタート](#クイックスタート) · [解析手法](#解析手法) · [インストール](#ai-エージェントへのインストール) · [ライセンス](#ライセンス)
 
 </div>
