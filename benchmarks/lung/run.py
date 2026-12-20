@@ -12,7 +12,7 @@ import shutil
 from uuid import uuid4
 from xml.etree import ElementTree
 
-from report import render
+from report import diagnostics, render
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
@@ -134,6 +134,7 @@ def run(tmp, result):
     result["checks"] = compare(skill, ref, spec)
     result["negative_tests"] = negative_tests(tmp, data, spec)
     require_pass(result["checks"], result["negative_tests"])
+    result["ph_diagnostics"] = diagnostics(result)
     report = render(result)
     (OUT / "km.svg").write_bytes(chart.read_bytes())
     (OUT / "report.md").write_text(report, encoding="utf-8")

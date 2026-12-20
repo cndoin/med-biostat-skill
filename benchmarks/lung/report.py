@@ -1,9 +1,17 @@
 """Render only a fully verified run. Display rounding never enters scoring."""
 
 
+def diagnostics(result):
+    # Descriptive split at 0.05 only. Neither PH statistic enters the numerical gate.
+    different = (result["skill"]["ph_p"] < 0.05) != (result["R"]["ph_p"] < 0.05)
+    return {"signals_differ_at_0.05": different, "assumption": "not_determined",
+            "p_value_comparison": False}
+
+
 def render(result):
     s, r = result["skill"], result["R"]
     spec, checks = result["protocol"], result["checks"]
+    signal = "给出不同信号" if diagnostics(result)["signals_differ_at_0.05"] else "须分别解读"
     days = spec["km_days"]
     rows = []
     for key, label in (("male", "男"), ("female", "女")):
@@ -14,7 +22,9 @@ def render(result):
     max_delta = max(v["abs_diff"] for v in checks.values())
     return f"""# NCCTG lung 生存分析示例
 
-**验证通过** · {len(checks)} 项数值核对通过 · 两项输入保护通过 · 两种 PH 检查均已运行
+**数值复现通过；两种比例风险诊断{signal}，不判定比例风险假设成立。**
+
+{len(checks)} 项数值核对通过 · 两项输入保护通过 · 两种 PH 检查均已运行
 
 本例仅演示可复现的统计方法，不提供临床结论。数值来自技能的生存分析入口，R 独立复算。
 [查看逐项差值、预设容差和依赖版本](results.json)
@@ -51,7 +61,7 @@ time 按天记录。status 的 1 表示删失，2 表示死亡事件。sex 的 1
 | 技能 | 事件时间与 Schoenfeld 残差的 Spearman 秩相关 | ρ = {s['ph_rho']:.6f} | {s['ph_p']:.8f} |
 | R | cox.zph，KM 时间变换的得分检验 | χ² = {r['ph_chisq']:.6f} | {r['ph_p']:.8f} |
 
-**两种方法的 p 值不可直接核对。** 仅验证两项检查均返回有效统计量和 p 值。基准通过不代表比例风险假设成立。
+技能检验残差与事件时间的秩相关，R 检验经 KM 变换后系数随时间变化的趋势。两者的统计量和时间处理不同，不能比较 p 值大小来判谁对。0.05 仅用于描述各自的信号。核对只要求两种诊断均返回有效结果。
 
 ## 审核记录
 

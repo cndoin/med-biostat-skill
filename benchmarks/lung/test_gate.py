@@ -2,6 +2,7 @@
 import json
 import unittest
 
+from report import diagnostics, render
 from run import HERE, COX, COUNTS, KM, compare, require_pass
 
 
@@ -16,6 +17,17 @@ class GateTests(unittest.TestCase):
 
     def test_distinct_ph_methods(self):
         require_pass(compare(self.skill, self.ref, self.spec), self.negative)
+
+    def test_headline_separates_numerics_from_ph(self):
+        result = dict(skill=self.skill, R=self.ref, protocol=self.spec, data_sha256="test",
+                      checks=compare(self.skill, self.ref, self.spec))
+        headline = render(result).split("## 数据")[0]
+        self.assertIn("数值复现通过；两种比例风险诊断给出不同信号，不判定比例风险假设成立。", headline)
+        self.assertNotRegex(headline.replace("不判定比例风险假设成立", ""),
+                            r"验证通过|假设成立|假设通过|PH.*(一致|均通过)")
+        self.assertEqual(diagnostics(result)["assumption"], "not_determined")
+        self.skill["ph_p"] = self.ref["ph_p"]
+        self.assertNotIn("给出不同信号", render(result))
 
     def test_every_mismatch_identified(self):
         for key in COUNTS + KM + COX:
