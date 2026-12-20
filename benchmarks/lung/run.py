@@ -166,7 +166,7 @@ def run(tmp, result):
 
 def main():
     OUT.mkdir(exist_ok=True)
-    for name in ("report.md", "km.svg", "results.json"):
+    for name in ("report.md", "km.svg", "results.json", "compute.json"):
         (OUT / name).unlink(missing_ok=True)
     record_dir = OUT / "records"
     record_dir.mkdir(exist_ok=True)
