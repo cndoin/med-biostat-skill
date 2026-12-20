@@ -44,13 +44,19 @@
     "excluded": 0,
     "male.n": 138,
     "male.events": 112,
+    "male.risk.90": 117,
     "male.km.90": 0.8478260869565218,
+    "male.risk.180": 89,
     "male.km.180": 0.6444650015417827,
+    "male.risk.365": 35,
     "male.km.365": 0.33608783463937864,
     "female.n": 90,
     "female.events": 53,
+    "female.risk.90": 84,
     "female.km.90": 0.9333333333333333,
+    "female.risk.180": 71,
     "female.km.180": 0.8424017055877832,
+    "female.risk.365": 30,
     "female.km.365": 0.5264630301859056,
     "n": 228,
     "events": 165,
@@ -75,11 +81,17 @@
     "male.km.90": 0.8478260869565218,
     "male.km.180": 0.6444650015417827,
     "male.km.365": 0.33608783463937864,
+    "male.risk.90": 117.0,
+    "male.risk.180": 89.0,
+    "male.risk.365": 35.0,
     "female.n": 90.0,
     "female.events": 53.0,
     "female.km.90": 0.9333333333333333,
     "female.km.180": 0.8424017055877832,
-    "female.km.365": 0.5264630301859056
+    "female.km.365": 0.5264630301859056,
+    "female.risk.90": 84.0,
+    "female.risk.180": 71.0,
+    "female.risk.365": 30.0
   },
   "versions": {
     "python": "3.12.11",
@@ -221,6 +233,50 @@
       "ok": true
     }
   },
+  "risk_counts": {
+    "male.risk.90": {
+      "skill": 117,
+      "R": 117.0,
+      "abs_diff": 0,
+      "tolerance": 0,
+      "ok": true
+    },
+    "male.risk.180": {
+      "skill": 89,
+      "R": 89.0,
+      "abs_diff": 0,
+      "tolerance": 0,
+      "ok": true
+    },
+    "male.risk.365": {
+      "skill": 35,
+      "R": 35.0,
+      "abs_diff": 0,
+      "tolerance": 0,
+      "ok": true
+    },
+    "female.risk.90": {
+      "skill": 84,
+      "R": 84.0,
+      "abs_diff": 0,
+      "tolerance": 0,
+      "ok": true
+    },
+    "female.risk.180": {
+      "skill": 71,
+      "R": 71.0,
+      "abs_diff": 0,
+      "tolerance": 0,
+      "ok": true
+    },
+    "female.risk.365": {
+      "skill": 30,
+      "R": 30.0,
+      "abs_diff": 0,
+      "tolerance": 0,
+      "ok": true
+    }
+  },
   "negative_tests": {
     "missing_coding": {
       "ok": true,
@@ -239,5 +295,6 @@
     "signals_differ_at_0.05": true,
     "assumption": "not_determined",
     "p_value_comparison": false
-  }
+  },
+  "input_status": "complete"
 }

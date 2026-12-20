@@ -1,0 +1,68 @@
+{
+  "protocol": {
+    "dataset": "survival::lung",
+    "version": "3.8-6",
+    "source": "https://stat.ethz.ch/R-manual/R-devel/library/survival/html/lung.html",
+    "sha256": "ea61338248db07c75e7922e01df02e9928e7e150c67d6a027eec29df61bf4908",
+    "time_unit": "days",
+    "status": {
+      "censored": 1,
+      "event": 2
+    },
+    "sex": {
+      "male": 1,
+      "female": 2
+    },
+    "complete_cases": [
+      "time",
+      "status",
+      "sex"
+    ],
+    "km_days": [
+      90,
+      180,
+      365
+    ],
+    "formula": "Surv(time, event) ~ female",
+    "ties": "breslow",
+    "ci": "95% Wald, exp(beta +/- 1.96 * SE)",
+    "absolute_tolerance": {
+      "counts": 0,
+      "km": 1e-10,
+      "cox": 1e-07
+    },
+    "ph": {
+      "skill": "Spearman correlation of event time and Schoenfeld residuals",
+      "R": "cox.zph(transform='km') score test",
+      "compare_p": false
+    }
+  },
+  "verified_sha256": "ea61338248db07c75e7922e01df02e9928e7e150c67d6a027eec29df61bf4908",
+  "included": 228,
+  "versions": {
+    "python": "3.12.11",
+    "platform": "Linux",
+    "R": [
+      "R version 4.6.1 (2026-06-24)",
+      "survival 3.8-6",
+      "Matrix 1.7-5"
+    ],
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "statsmodels": "0.14.5",
+    "packaging": "25.0",
+    "patsy": "1.0.1",
+    "python-dateutil": "2.9.0.post0",
+    "pytz": "2025.2",
+    "tzdata": "2025.2",
+    "six": "1.17.0"
+  },
+  "rerun": "docker compose -f benchmarks/lung/compose.yaml run --rm --build lung",
+  "metric": "male.km.365",
+  "skill": 0.33608783463937864,
+  "R": 0.33608783463937864,
+  "abs_diff": 0.0,
+  "tolerance": 1e-10,
+  "ok": true
+}
