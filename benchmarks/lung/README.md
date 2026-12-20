@@ -13,7 +13,7 @@ docker compose -f benchmarks/lung/compose.yaml run --rm --build lung
 ```
 
 - [Dockerfile](Dockerfile) 固定基础镜像摘要、R 4.6.1、survival 3.8-6 和 Python 3.12.11。[requirements.txt](requirements.txt) 仅供本基准使用。
-- 已有科学计算环境也可直接执行 `python benchmarks/lung/run.py`。需能从 PATH 调用 Rscript，且 survival 版本必须匹配。示例来自 Windows 原生实跑，依赖见 [versions](example/results.json)。与容器环境的跨版本核对按数值容差进行，不能要求文件逐字节相同。
+- 已有科学计算环境也可直接执行 `python benchmarks/lung/run.py`。需能从 PATH 调用 Rscript，且 survival 版本必须匹配。示例来自 Linux Docker 实跑，依赖见 [versions](example/results.json)。其他环境与容器之间的跨版本核对按数值容差进行，不能要求文件逐字节相同。
 - 新结果在 `benchmarks/lung/out/`，包含 `report.md`、`km.svg` 和 `results.json`。每次清理旧报告，失败时查看标准错误和 JSON 的 error 字段。构建失败时不会运行分析，不能沿用旧结果。示例目录不参与计算。
 - CI 在 [checks](../../.github/workflows/checks.yml) 中独立运行同一命令，再读取落盘结果验证。下载 `lung-survival` 工件可查看输出、分析脚本和环境清单。重跑需要完整仓库中的技能代码。
 
@@ -27,7 +27,7 @@ docker compose -f benchmarks/lung/compose.yaml run --rm --build lung
 | 8 个计数 | 原始、排除、纳入、事件，另加男、女各组人数和事件数，必须完全相等 |
 | 6 个生存率 | 男、女各组在第 90、180、365 天的右连续 KM，绝对差 ≤ 1e-10 |
 | 3 个 Cox 估计 | HR 及 95% Wald CI 上下端点，绝对差 ≤ 1e-7 |
-| 曲线和 PH | SVG 含两组曲线。两种 PH 统计量及 p 值均须有效，方法不同，不对比分值 |
+| 曲线和 PH | SVG 含两组曲线。两种 PH 统计量及 p 值均须有效，方法不同，不比较 p 值大小来判谁对 |
 | 去掉事件编码 | 同一份 CSV 去掉方案的 status 声明，必须追问哪一个值为事件、哪一个为删失，退出码 3 |
 | 非法事件值 | 仅把首行 status 换成 9，必须报告列名与异常值，退出码 2 |
 

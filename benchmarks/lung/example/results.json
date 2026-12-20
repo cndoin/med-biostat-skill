@@ -54,11 +54,11 @@
     "female.km.365": 0.5264630301859056,
     "n": 228,
     "events": 165,
-    "hr": 0.5883715888341272,
-    "ci_low": 0.4239791420255907,
-    "ci_high": 0.8165050877108957,
-    "ph_rho": -0.2710493536520251,
-    "ph_p": 0.0004293118254994118
+    "hr": 0.5883715888341277,
+    "ci_low": 0.42397914202559106,
+    "ci_high": 0.8165050877108961,
+    "ph_rho": -0.27086231739878913,
+    "ph_p": 0.0004334184103095894
   },
   "R": {
     "input": 228.0,
@@ -82,23 +82,23 @@
     "female.km.365": 0.5264630301859056
   },
   "versions": {
-    "python": "3.15.2",
-    "platform": "Windows",
+    "python": "3.12.11",
+    "platform": "Linux",
     "R": [
-      "R version 4.6.1 (2026-06-24 ucrt)",
+      "R version 4.6.1 (2026-06-24)",
       "survival 3.8-6",
       "Matrix 1.7-5"
     ],
-    "numpy": "2.5.5",
-    "pandas": "2.3.3",
-    "scipy": "1.18.1",
-    "statsmodels": "0.15.0",
-    "packaging": "26.4",
-    "patsy": "1.0.3",
-    "python-dateutil": "4.0.0",
-    "pytz": "2026.6",
-    "tzdata": "2026.6",
-    "six": null
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "statsmodels": "0.14.5",
+    "packaging": "25.0",
+    "patsy": "1.0.1",
+    "python-dateutil": "2.9.0.post0",
+    "pytz": "2025.2",
+    "tzdata": "2025.2",
+    "six": "1.17.0"
   },
   "checks": {
     "input": {
@@ -200,23 +200,23 @@
       "ok": true
     },
     "hr": {
-      "skill": 0.5883715888341272,
+      "skill": 0.5883715888341277,
       "R": 0.588371590230542,
-      "abs_diff": 1.396414761600795e-09,
+      "abs_diff": 1.396414317511585e-09,
       "tolerance": 1e-07,
       "ok": true
     },
     "ci_low": {
-      "skill": 0.4239791420255907,
+      "skill": 0.42397914202559106,
       "R": 0.42397914309003426,
-      "abs_diff": 1.0644435333162505e-09,
+      "abs_diff": 1.0644432002493431e-09,
       "tolerance": 1e-07,
       "ok": true
     },
     "ci_high": {
-      "skill": 0.8165050877108957,
+      "skill": 0.8165050877108961,
       "R": 0.8165050895366883,
-      "abs_diff": 1.8257926281961545e-09,
+      "abs_diff": 1.8257921841069447e-09,
       "tolerance": 1e-07,
       "ok": true
     }
@@ -234,5 +234,10 @@
       "state": "invalid_input",
       "message": "status: unexpected value 9 at index 0, expected 1 (censored) or 2 (event)"
     }
+  },
+  "ph_diagnostics": {
+    "signals_differ_at_0.05": true,
+    "assumption": "not_determined",
+    "p_value_comparison": false
   }
 }
