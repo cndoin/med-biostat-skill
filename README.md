@@ -5,12 +5,13 @@
   <img src="assets/brand.svg" alt="biostat-copilot" width="760">
 </picture>
 
-**An evidence-first workflow skill for bioinformatics and medical research — 53 analysis methods that AI agents can actually run.**
+**Survival benchmark** · Three numerical cases matched independent R references twice. All four input checks passed. The two PH diagnostics differ, and the three AI arms remain untested.
+
+[Evidence report](benchmarks/lung/example/report.md) · [Scorecards](evaluations/survival/SCORES.md) · [Reproduce](evaluations/survival/README.md)
 
 [![Version](https://img.shields.io/badge/version-1.10.1-0d9488)](VERSION)
 [![License: MIT](https://img.shields.io/badge/License-MIT-8b5cf6.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-2563eb)](#requirements)
-[![Self-check](https://img.shields.io/badge/self--check-216%20%2F%20219-16a34a)](tests/run_all.py)
 [![Checks](https://github.com/cndoin/med-biostat-skill/actions/workflows/checks.yml/badge.svg)](https://github.com/cndoin/med-biostat-skill/actions/workflows/checks.yml)
 [![Agents](https://img.shields.io/badge/agents-Claude%20Code%20%7C%20Codex%20%7C%20WorkBuddy%20%7C%20Cursor-18181b)](#install-into-your-ai-agent)
 
@@ -19,6 +20,8 @@
 [Quick start](#quick-start) · [Analysis methods](#analysis-methods) · [Install into your agent](#install-into-your-ai-agent) · [License](#license)
 
 </div>
+
+**An evidence-first workflow skill for bioinformatics and medical research — 53 analysis methods that AI agents can actually run.**
 
 ![biostat-copilot overview](assets/banner.png)
 

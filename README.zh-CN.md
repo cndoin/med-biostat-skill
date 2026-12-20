@@ -5,12 +5,13 @@
   <img src="assets/brand.svg" alt="biostat-copilot" width="760">
 </picture>
 
-**面向生信与医学研究的「证据优先」工作流技能 —— 43 个主流分析法，AI 直接可跑。**
+**生存分析公开基准** · 3 道数值题均经独立 R 核对并重复通过，4 道输入保护题全部通过。两种 PH 诊断给出不同信号，模型假设仍不确定。三组 AI 对话尚未实跑，无法排名。
+
+[看示例报告](benchmarks/lung/example/report.md) · [怎么看验证结果](evaluations/survival/SCORES.md) · [本地重跑](evaluations/survival/README.md)
 
 [![版本](https://img.shields.io/badge/version-1.10.1-0d9488)](VERSION)
 [![许可证: MIT](https://img.shields.io/badge/License-MIT-8b5cf6.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-2563eb)](#环境要求)
-[![自检](https://img.shields.io/badge/self--check-216%20%2F%20219-16a34a)](tests/run_all.py)
 [![Checks](https://github.com/cndoin/med-biostat-skill/actions/workflows/checks.yml/badge.svg)](https://github.com/cndoin/med-biostat-skill/actions/workflows/checks.yml)
 [![Agent](https://img.shields.io/badge/agents-Claude%20Code%20%7C%20Codex%20%7C%20WorkBuddy%20%7C%20Cursor-18181b)](#装进你的-ai-助手)
 
@@ -19,6 +20,8 @@
 [快速开始](#快速开始) · [分析法总览](#分析法总览) · [装进你的 AI 助手](#装进你的-ai-助手) · [许可证](#许可证)
 
 </div>
+
+**面向生信与医学研究的「证据优先」工作流技能 —— AI 直接可跑。**
 
 ![biostat-copilot 总览](assets/banner.png)
 

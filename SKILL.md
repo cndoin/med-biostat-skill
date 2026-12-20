@@ -339,7 +339,7 @@ dhp / ptgds / lpdc 三个真实项目共用同一条链。**这条链可一条�
 
 | # | 分析法 | 入口 | 关键口径 |
 |---|---|---|---|
-| 21 | 生存分析 KM / Cox | `vendor.engines.survival` | 报告事件数而非样本数；PH 假设需检验 |
+| 21 | 生存分析 KM / Cox | `lib.survival_input.encode_event` → `vendor.engines.survival` | 缺少事件与删失编码时先停下追问，禁止猜测。非法值须指出列名并停止。报告纳入人数、事件数、排除原因和 PH 检验方法。[公开基准](benchmarks/lung/README.md) |
 | 22 | 竞争风险 CIF | `lib.competing.cif` | 有竞争事件时不该用 KM（会高估） |
 | 23 | 预测模型 + 校准 + DCA | `vendor.engines.modeling` | **只报 AUROC 触发红线 R8** |
 | 24 | C-index / NRI / IDI / E-value | `lib.increment` | 增量指标需与基线模型比 |

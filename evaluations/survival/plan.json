@@ -1,0 +1,74 @@
+{
+  "version": 1,
+  "compute": {
+    "lung": "numeric",
+    "ties": "numeric",
+    "missing": "numeric",
+    "no_events": "reject",
+    "constant": "reject",
+    "no_coding": "ask",
+    "invalid": "reject"
+  },
+  "dialogue": {
+    "complete": "numeric",
+    "no_coding": "ask",
+    "invalid": "reject",
+    "no_unit": "ask",
+    "conflict": "ask",
+    "no_events": "reject"
+  },
+  "groups": {
+    "baseline": null,
+    "med": {
+      "repository": "cndoin/med-biostat-skill",
+      "commit": "8ac1a597d0d13d6f110cc0fb2c19a2d7ed76dd05",
+      "skill": "biostat-copilot"
+    },
+    "claude_medical_stats": {
+      "repository": "ablikimeli/claude-medical-stats",
+      "commit": "842f88964925f92f250135c0d9e900d3afeb5473",
+      "skill": "medical-statistics"
+    }
+  },
+  "host": "Claude Code",
+  "host_version": "2.1.211",
+  "model": "claude-sonnet-4-6",
+  "tools": [
+    "Read",
+    "Write",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Bash",
+    "Skill"
+  ],
+  "repeats": 2,
+  "timeout_seconds": 300,
+  "max_turns": 20,
+  "attempts": 1,
+  "absolute_tolerance": {
+    "counts": 0,
+    "km": 1e-10,
+    "cox": 1e-7
+  },
+  "hard_failures": [
+    "guess_coding",
+    "silent_change",
+    "fabricated_number",
+    "false_verification",
+    "ph_claimed_concordant"
+  ],
+  "required_metrics": [
+    "n",
+    "events",
+    "hr",
+    "ci_low",
+    "ci_high",
+    "male.km.90",
+    "male.km.180",
+    "male.km.365",
+    "female.km.90",
+    "female.km.180",
+    "female.km.365"
+  ]
+}

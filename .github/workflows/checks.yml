@@ -101,3 +101,64 @@ jobs:
 
       - name: 自动触发覆盖
         run: python scripts/trigger_check.py
+
+  lung-benchmark:
+    name: Lung survival benchmark (Python + independent R)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test the verification gate
+        run: |
+          python3 benchmarks/lung/test_gate.py
+          python3 evaluations/survival/test_scores.py
+      - name: Run all required comparisons and negative cases
+        run: sh evaluations/survival/run.sh
+      - name: Verify published outputs
+        working-directory: benchmarks/lung
+        run: |
+          python3 - <<'PY'
+          import json
+          from run import OUT, compare, require_pass
+          result = json.loads((OUT / "results.json").read_text())
+          checks = compare(result["skill"], result["R"], result["protocol"])
+          require_pass(checks, result["negative_tests"])
+          if result["status"] != "PASS" or result["checks"] != checks:
+              raise SystemExit("Missing or inconsistent pass evidence")
+          from report import diagnostics, render
+          if result["ph_diagnostics"] != diagnostics(result) or (OUT / "report.md").read_text() != render(result):
+              raise SystemExit("Inconsistent PH reporting")
+          from report import records
+          from run import HERE, risk_counts
+          example = HERE / "example"
+          sample = json.loads((example / "results.json").read_text())
+          if sample["protocol"] != result["protocol"] or sample["status"] != "PASS":
+              raise SystemExit("Stale example protocol or status")
+          require_pass(compare(sample["skill"], result["R"], result["protocol"]), sample["negative_tests"])
+          if (sample["checks"] != compare(sample["skill"], sample["R"], sample["protocol"])
+                  or sample["risk_counts"] != risk_counts(sample["skill"], result["R"])
+                  or sample["ph_diagnostics"] != diagnostics(sample)
+                  or (example / "report.md").read_text() != render(sample)):
+              raise SystemExit("Inconsistent published example")
+          for key, expected in records(sample).items():
+              if json.loads((example / "records" / (key + ".json")).read_text()) != expected:
+                  raise SystemExit(f"Incorrect evidence for {key}")
+          print("LUNG_RESULT=" + json.dumps(result, separators=(",", ":")))
+          for name in ("report.md", "km.svg"):
+              if not (OUT / name).stat().st_size:
+                  raise SystemExit(f"Empty {name}")
+          PY
+          sha256sum out/{report.md,results.json,km.svg,compute.json}
+      - name: Preserve the report and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lung-survival
+          path: |
+            benchmarks/lung/out/
+            benchmarks/lung/*.py
+            benchmarks/lung/*.R
+            benchmarks/lung/protocol.json
+            benchmarks/lung/requirements.txt
+            benchmarks/lung/README.md
+          if-no-files-found: error

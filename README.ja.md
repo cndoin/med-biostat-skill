@@ -5,12 +5,13 @@
   <img src="assets/brand.svg" alt="biostat-copilot" width="760">
 </picture>
 
-**バイオインフォマティクスと医学研究のための「エビデンス優先」ワークフロー・スキル —— AI エージェントがそのまま実行できる 53 の解析手法。**
+**生存分析ベンチマーク** · 数値 3 課題は独立した R 計算と 2 回とも一致し、入力検査 4 課題も通過しました。PH 診断の判定は分かれています。AI 対話 3 群は未実施で、順位はありません。
+
+[検証レポート](benchmarks/lung/example/report.md) · [検証結果](evaluations/survival/SCORES.md) · [再実行](evaluations/survival/README.md)
 
 [![Version](https://img.shields.io/badge/version-1.10.1-0d9488)](VERSION)
 [![License: MIT](https://img.shields.io/badge/License-MIT-8b5cf6.svg)](LICENSE)
 [![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-2563eb)](#動作要件)
-[![Self-check](https://img.shields.io/badge/self--check-216%20%2F%20219-16a34a)](tests/run_all.py)
 [![Checks](https://github.com/cndoin/med-biostat-skill/actions/workflows/checks.yml/badge.svg)](https://github.com/cndoin/med-biostat-skill/actions/workflows/checks.yml)
 [![Agents](https://img.shields.io/badge/agents-Claude%20Code%20%7C%20Codex%20%7C%20WorkBuddy%20%7C%20Cursor-18181b)](#ai-エージェントへのインストール)
 
@@ -19,6 +20,8 @@
 [クイックスタート](#クイックスタート) · [解析手法](#解析手法) · [インストール](#ai-エージェントへのインストール) · [ライセンス](#ライセンス)
 
 </div>
+
+**バイオインフォマティクスと医学研究のための「エビデンス優先」ワークフロー・スキル —— AI エージェントがそのまま実行できる 53 の解析手法。**
 
 ![biostat-copilot の全体像](assets/banner.png)
 

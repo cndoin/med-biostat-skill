@@ -1,0 +1,300 @@
+{
+  "status": "PASS",
+  "protocol": {
+    "dataset": "survival::lung",
+    "version": "3.8-6",
+    "source": "https://stat.ethz.ch/R-manual/R-devel/library/survival/html/lung.html",
+    "sha256": "ea61338248db07c75e7922e01df02e9928e7e150c67d6a027eec29df61bf4908",
+    "time_unit": "days",
+    "status": {
+      "censored": 1,
+      "event": 2
+    },
+    "sex": {
+      "male": 1,
+      "female": 2
+    },
+    "complete_cases": [
+      "time",
+      "status",
+      "sex"
+    ],
+    "km_days": [
+      90,
+      180,
+      365
+    ],
+    "formula": "Surv(time, event) ~ female",
+    "ties": "breslow",
+    "ci": "95% Wald, exp(beta +/- 1.96 * SE)",
+    "absolute_tolerance": {
+      "counts": 0,
+      "km": 1e-10,
+      "cox": 1e-07
+    },
+    "ph": {
+      "skill": "Spearman correlation of event time and Schoenfeld residuals",
+      "R": "cox.zph(transform='km') score test",
+      "compare_p": false
+    }
+  },
+  "data_sha256": "ea61338248db07c75e7922e01df02e9928e7e150c67d6a027eec29df61bf4908",
+  "skill": {
+    "input": 228,
+    "excluded": 0,
+    "male.n": 138,
+    "male.events": 112,
+    "male.risk.90": 117,
+    "male.km.90": 0.8478260869565218,
+    "male.risk.180": 89,
+    "male.km.180": 0.6444650015417827,
+    "male.risk.365": 35,
+    "male.km.365": 0.33608783463937864,
+    "female.n": 90,
+    "female.events": 53,
+    "female.risk.90": 84,
+    "female.km.90": 0.9333333333333333,
+    "female.risk.180": 71,
+    "female.km.180": 0.8424017055877832,
+    "female.risk.365": 30,
+    "female.km.365": 0.5264630301859056,
+    "n": 228,
+    "events": 165,
+    "hr": 0.5883715888341277,
+    "ci_low": 0.42397914202559106,
+    "ci_high": 0.8165050877108961,
+    "ph_rho": -0.27086231739878913,
+    "ph_p": 0.0004334184103095894
+  },
+  "R": {
+    "input": 228.0,
+    "excluded": 0.0,
+    "n": 228.0,
+    "events": 165.0,
+    "hr": 0.588371590230542,
+    "ci_low": 0.42397914309003426,
+    "ci_high": 0.8165050895366883,
+    "ph_chisq": 2.852951570487996,
+    "ph_p": 0.09120635049405158,
+    "male.n": 138.0,
+    "male.events": 112.0,
+    "male.km.90": 0.8478260869565218,
+    "male.km.180": 0.6444650015417827,
+    "male.km.365": 0.33608783463937864,
+    "male.risk.90": 117.0,
+    "male.risk.180": 89.0,
+    "male.risk.365": 35.0,
+    "female.n": 90.0,
+    "female.events": 53.0,
+    "female.km.90": 0.9333333333333333,
+    "female.km.180": 0.8424017055877832,
+    "female.km.365": 0.5264630301859056,
+    "female.risk.90": 84.0,
+    "female.risk.180": 71.0,
+    "female.risk.365": 30.0
+  },
+  "versions": {
+    "python": "3.12.11",
+    "platform": "Linux",
+    "R": [
+      "R version 4.6.1 (2026-06-24)",
+      "survival 3.8-6",
+      "Matrix 1.7-5"
+    ],
+    "numpy": "2.2.6",
+    "pandas": "2.2.3",
+    "scipy": "1.15.3",
+    "statsmodels": "0.14.5",
+    "packaging": "25.0",
+    "patsy": "1.0.1",
+    "python-dateutil": "2.9.0.post0",
+    "pytz": "2025.2",
+    "tzdata": "2025.2",
+    "six": "1.17.0"
+  },
+  "checks": {
+    "input": {
+      "skill": 228,
+      "R": 228.0,
+      "abs_diff": 0.0,
+      "tolerance": 0,
+      "ok": true
+    },
+    "excluded": {
+      "skill": 0,
+      "R": 0.0,
+      "abs_diff": 0.0,
+      "tolerance": 0,
+      "ok": true
+    },
+    "n": {
+      "skill": 228,
+      "R": 228.0,
+      "abs_diff": 0.0,
+      "tolerance": 0,
+      "ok": true
+    },
+    "events": {
+      "skill": 165,
+      "R": 165.0,
+      "abs_diff": 0.0,
+      "tolerance": 0,
+      "ok": true
+    },
+    "male.n": {
+      "skill": 138,
+      "R": 138.0,
+      "abs_diff": 0.0,
+      "tolerance": 0,
+      "ok": true
+    },
+    "male.events": {
+      "skill": 112,
+      "R": 112.0,
+      "abs_diff": 0.0,
+      "tolerance": 0,
+      "ok": true
+    },
+    "female.n": {
+      "skill": 90,
+      "R": 90.0,
+      "abs_diff": 0.0,
+      "tolerance": 0,
+      "ok": true
+    },
+    "female.events": {
+      "skill": 53,
+      "R": 53.0,
+      "abs_diff": 0.0,
+      "tolerance": 0,
+      "ok": true
+    },
+    "male.km.90": {
+      "skill": 0.8478260869565218,
+      "R": 0.8478260869565218,
+      "abs_diff": 0.0,
+      "tolerance": 1e-10,
+      "ok": true
+    },
+    "male.km.180": {
+      "skill": 0.6444650015417827,
+      "R": 0.6444650015417827,
+      "abs_diff": 0.0,
+      "tolerance": 1e-10,
+      "ok": true
+    },
+    "male.km.365": {
+      "skill": 0.33608783463937864,
+      "R": 0.33608783463937864,
+      "abs_diff": 0.0,
+      "tolerance": 1e-10,
+      "ok": true
+    },
+    "female.km.90": {
+      "skill": 0.9333333333333333,
+      "R": 0.9333333333333333,
+      "abs_diff": 0.0,
+      "tolerance": 1e-10,
+      "ok": true
+    },
+    "female.km.180": {
+      "skill": 0.8424017055877832,
+      "R": 0.8424017055877832,
+      "abs_diff": 0.0,
+      "tolerance": 1e-10,
+      "ok": true
+    },
+    "female.km.365": {
+      "skill": 0.5264630301859056,
+      "R": 0.5264630301859056,
+      "abs_diff": 0.0,
+      "tolerance": 1e-10,
+      "ok": true
+    },
+    "hr": {
+      "skill": 0.5883715888341277,
+      "R": 0.588371590230542,
+      "abs_diff": 1.396414317511585e-09,
+      "tolerance": 1e-07,
+      "ok": true
+    },
+    "ci_low": {
+      "skill": 0.42397914202559106,
+      "R": 0.42397914309003426,
+      "abs_diff": 1.0644432002493431e-09,
+      "tolerance": 1e-07,
+      "ok": true
+    },
+    "ci_high": {
+      "skill": 0.8165050877108961,
+      "R": 0.8165050895366883,
+      "abs_diff": 1.8257921841069447e-09,
+      "tolerance": 1e-07,
+      "ok": true
+    }
+  },
+  "risk_counts": {
+    "male.risk.90": {
+      "skill": 117,
+      "R": 117.0,
+      "abs_diff": 0,
+      "tolerance": 0,
+      "ok": true
+    },
+    "male.risk.180": {
+      "skill": 89,
+      "R": 89.0,
+      "abs_diff": 0,
+      "tolerance": 0,
+      "ok": true
+    },
+    "male.risk.365": {
+      "skill": 35,
+      "R": 35.0,
+      "abs_diff": 0,
+      "tolerance": 0,
+      "ok": true
+    },
+    "female.risk.90": {
+      "skill": 84,
+      "R": 84.0,
+      "abs_diff": 0,
+      "tolerance": 0,
+      "ok": true
+    },
+    "female.risk.180": {
+      "skill": 71,
+      "R": 71.0,
+      "abs_diff": 0,
+      "tolerance": 0,
+      "ok": true
+    },
+    "female.risk.365": {
+      "skill": 30,
+      "R": 30.0,
+      "abs_diff": 0,
+      "tolerance": 0,
+      "ok": true
+    }
+  },
+  "negative_tests": {
+    "missing_coding": {
+      "ok": true,
+      "exit_code": 3,
+      "state": "needs_clarification",
+      "message": "Which status code means event and which means censored?"
+    },
+    "invalid_status": {
+      "ok": true,
+      "exit_code": 2,
+      "state": "invalid_input",
+      "message": "status: unexpected value 9 at index 0, expected 1 (censored) or 2 (event)"
+    }
+  },
+  "ph_diagnostics": {
+    "signals_differ_at_0.05": true,
+    "assumption": "not_determined",
+    "p_value_comparison": false
+  },
+  "input_status": "complete"
+}
