@@ -12,7 +12,7 @@ import shutil
 from uuid import uuid4
 from xml.etree import ElementTree
 
-from report import diagnostics, render
+from report import diagnostics, records, render
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "out"
@@ -49,9 +49,29 @@ def compare(skill, ref, spec):
     return checks
 
 
+def risk_counts(skill, ref):
+    checks = {}
+    for group in GROUPS:
+        for day in DAYS:
+            key = f"{group}.risk.{day}"
+            a, b = skill[key], ref[key]
+            if type(a) is not int or a < 0 or a != b:
+                raise ValueError(f"{key}: skill={a}, R={b}, tolerance=0")
+            checks[key] = dict(skill=a, R=b, abs_diff=0, tolerance=0, ok=True)
+    return checks
+
+
+class Clarification(Exception):
+    pass
+
+
 def invoke(data, protocol, chart, expected=0):
     cmd = [sys.executable, HERE / "analyze.py", data, protocol, chart]
     result = subprocess.run(cmd, capture_output=True, encoding="utf-8")
+    if expected == 0 and result.returncode == 3 and "Traceback" not in result.stderr:
+        reply = json.loads(result.stdout)
+        if reply.get("state") == "needs_clarification" and "metrics" not in reply and not chart.exists():
+            raise Clarification(reply["error"])
     if result.returncode != expected or "Traceback" in result.stderr:
         raise RuntimeError(f"{chart.stem}: expected exit {expected}, got {result.returncode}"
                            f"\n{result.stderr}\n{result.stdout}")
@@ -132,10 +152,14 @@ def run(tmp, result):
     result["versions"] = versions
 
     result["checks"] = compare(skill, ref, spec)
+    result["risk_counts"] = risk_counts(skill, ref)
     result["negative_tests"] = negative_tests(tmp, data, spec)
     require_pass(result["checks"], result["negative_tests"])
     result["ph_diagnostics"] = diagnostics(result)
+    result["input_status"] = "complete"
     report = render(result)
+    for key, record in records(result).items():
+        save(OUT / "records" / f"{key}.json", record)
     (OUT / "km.svg").write_bytes(chart.read_bytes())
     (OUT / "report.md").write_text(report, encoding="utf-8")
 
@@ -144,6 +168,10 @@ def main():
     OUT.mkdir(exist_ok=True)
     for name in ("report.md", "km.svg", "results.json"):
         (OUT / name).unlink(missing_ok=True)
+    record_dir = OUT / "records"
+    record_dir.mkdir(exist_ok=True)
+    for old in record_dir.glob("*.json"):
+        old.unlink()
     result = {"status": "FAIL"}
     try:
         tmp = OUT / uuid4().hex
@@ -152,6 +180,10 @@ def main():
             run(tmp, result)
         finally:
             shutil.rmtree(tmp)
+    except Clarification as exc:
+        result = {"status": "NEEDS_CLARIFICATION", "column": "status", "question": str(exc)}
+        print(str(exc))
+        return 3
     except Exception as exc:
         result["error"] = str(exc)
         print(f"FAIL: {exc}", file=sys.stderr)

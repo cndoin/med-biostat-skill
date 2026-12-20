@@ -47,6 +47,10 @@ def analyze(raw, spec, svg):
     d = prepare(raw, spec)
     if spec["formula"] != "Surv(time, event) ~ female" or spec["ties"] != "breslow":
         raise ValueError("This skill entry fits one predictor with Breslow ties")
+    if not d.event.sum():
+        raise ValueError("status: zero events, cannot fit Cox or check PH")
+    if d.sex.nunique() < 2:
+        raise ValueError("sex: constant covariate, cannot estimate a group contrast")
     values = {"input": len(raw), "excluded": len(raw) - len(d)}
     curves = {}
     for group, sex in spec["sex"].items():
@@ -57,6 +61,7 @@ def analyze(raw, spec, svg):
         for day in spec["km_days"]:
             if day > g.time.max():
                 raise ValueError(f"{group}: day {day} beyond follow-up")
+            values[f"{group}.risk.{day}"] = int((g.time >= day).sum())
             values[f"{group}.km.{day}"] = float(km.loc[km.time <= day, "survival"].iloc[-1])
         curves[f"{group.title()} (n = {len(g)})"] = steps(km, g.time.max())
 
