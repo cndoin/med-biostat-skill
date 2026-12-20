@@ -101,3 +101,21 @@ jobs:
 
       - name: 自动触发覆盖
         run: python scripts/trigger_check.py
+
+  lung-benchmark:
+    name: Lung survival benchmark (Python + independent R)
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test the verification gate
+        run: python3 benchmarks/lung/test_gate.py
+      - name: Run all required comparisons and negative cases
+        run: docker compose -f benchmarks/lung/compose.yaml run --rm --build lung
+      - name: Preserve the report and diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: lung-survival
+          path: benchmarks/lung/out/
+          if-no-files-found: error

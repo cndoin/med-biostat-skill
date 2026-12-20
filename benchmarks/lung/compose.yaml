@@ -1,0 +1,8 @@
+services:
+  lung:
+    build:
+      context: ../..
+      dockerfile: benchmarks/lung/Dockerfile
+    network_mode: none
+    volumes:
+      - ./out:/project/benchmarks/lung/out

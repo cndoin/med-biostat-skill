@@ -1,0 +1,17 @@
+**
+!vendor/
+!vendor/**/*.py
+!lib/
+!lib/__init__.py
+!lib/survival_input.py
+!scripts/
+!scripts/_common.py
+!benchmarks/
+!benchmarks/lung/
+!benchmarks/lung/*.py
+!benchmarks/lung/*.R
+!benchmarks/lung/*.json
+!benchmarks/lung/requirements.txt
+**/__pycache__
+benchmarks/lung/out
+benchmarks/lung/example
