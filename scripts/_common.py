@@ -58,22 +58,45 @@ def emit(obj: dict, as_json: bool = True, code: int = EXIT_OK) -> int:
     业务代码若真需要「无值」，应显式写 null。
     """
     _force_utf8()
-    if as_json:
-        try:
+    try:
+        if as_json:
             text = json.dumps(obj, ensure_ascii=False, indent=2,
                               default=str, allow_nan=False)
-        except ValueError as e:
-            # 兜底：把非法浮点替换成 null 后仍然产出**合法** JSON，
-            # 并在 stderr 里明确指出是哪个键 —— 失败必须可见（R2）。
-            text = json.dumps(_sanitize_nan(obj), ensure_ascii=False, indent=2,
+        elif _contains_nonfinite(obj):
+            # Human-readable output must not claim success merely because no
+            # JSON serializer was invoked.
+            raise ValueError("non-finite float in report")
+    except ValueError as e:
+        # Preserve diagnostic fields as null, but never present that damaged
+        # report as successful to a caller that reads only stdout.
+        obj = _sanitize_nan(obj)
+        message = "输出含非有限浮点（NaN/Inf），结果无效；非有限值已置为 null"
+        obj["ok"] = False
+        obj["summary"] = message
+        if not obj.get("error"):
+            obj["error"] = message
+        log(f"[FAIL] {message}: {e}")
+        code = code or EXIT_ERROR
+        if as_json:
+            text = json.dumps(obj, ensure_ascii=False, indent=2,
                               default=str, allow_nan=False)
-            log(f"[FAIL] 输出含非有限浮点（NaN/Inf），已置为 null: {e}")
-            code = code or EXIT_ERROR
+    if as_json:
         print(text)
     else:
         # 非 json 模式：仅打印ok与摘要，细节靠 stderr
         print(f"ok={obj.get('ok')} {obj.get('summary', '')}".strip())
     return code
+
+
+def _contains_nonfinite(obj) -> bool:
+    """Check a report for nonfinite floats without serializing text mode."""
+    if isinstance(obj, float):
+        return not math.isfinite(obj)
+    if isinstance(obj, dict):
+        return any(_contains_nonfinite(v) for v in obj.values())
+    if isinstance(obj, (list, tuple)):
+        return any(_contains_nonfinite(v) for v in obj)
+    return False
 
 
 def _sanitize_nan(obj):

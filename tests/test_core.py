@@ -4,6 +4,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import sys
 import tempfile
 import unittest
@@ -35,6 +36,65 @@ class TestDoctor(unittest.TestCase):
         code, d, _ = H.run("doctor.py", "--json")
         v = (H.PKG / "VERSION").read_text(encoding="utf-8").strip()
         self.assertEqual(d["skill_version"], v)
+
+
+
+class TestVerifyIntegrity(unittest.TestCase):
+    def test_every_supplied_hash_is_checked(self):
+        # Synthetic non-research bytes; two independent expectations must both
+        # be checked, even when the first digest matches.
+        payload = b"synthetic integrity fixture\n"
+        md5 = hashlib.md5(payload).hexdigest()
+        sha256 = hashlib.sha256(payload).hexdigest()
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / "synthetic.txt"
+            f.write_bytes(payload)
+            for expected_md5, expected_sha, statuses, want_exit in [
+                (md5, "0" * 64, ("pass", "fail"), 1),
+                ("0" * 32, sha256, ("fail", "pass"), 1),
+                (md5.upper(), sha256.upper(), ("pass", "pass"), 0),
+            ]:
+                with self.subTest(statuses=statuses):
+                    code, d, _ = H.run_clean(
+                        "verify_integrity.py", "--file", f, "--expect-bytes", len(payload),
+                        "--expect-md5", expected_md5, "--expect-sha256", expected_sha, "--json")
+                    self.assertEqual(code, want_exit)
+                    self.assertEqual(d["ok"], want_exit == 0)
+                    checks = {c["id"]: c for c in d["checks"]}
+                    self.assertEqual((checks["md5"]["status"], checks["sha256"]["status"]), statuses)
+                    self.assertEqual(d["n_fail"], statuses.count("fail"))
+                    self.assertEqual(d["n_skipped"], 0)
+
+    def test_single_hash_and_no_hash_keep_existing_reporting_contract(self):
+        payload = b"synthetic fixture"
+        sha256 = hashlib.sha256(payload).hexdigest()
+        with tempfile.TemporaryDirectory() as tmp:
+            f = Path(tmp) / "synthetic.txt"
+            f.write_bytes(payload)
+            for additional, expected_id in [
+                (["--expect-md5", hashlib.md5(payload).hexdigest()], "md5"),
+                (["--expect-sha256", sha256], "sha256"),
+                ([], "hash"),
+            ]:
+                with self.subTest(expected_id=expected_id):
+                    code, d, _ = H.run_clean("verify_integrity.py", "--file", f,
+                                              "--expect-bytes", len(payload), *additional, "--json")
+                    self.assertEqual(code, 0)
+                    checks = {c["id"]: c for c in d["checks"]}
+                    if expected_id == "hash":
+                        self.assertEqual(checks["hash"]["status"], "skipped")
+                        self.assertEqual(checks["sha256_local"]["actual"], sha256)
+                        self.assertEqual(d["n_skipped"], 1)
+                    else:
+                        self.assertEqual(checks[expected_id]["status"], "pass")
+                        self.assertEqual(d["n_skipped"], 0)
+
+    def test_directory_input_returns_structured_input_error(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            code, d, _ = H.run_clean("verify_integrity.py", "--file", tmp, "--json")
+            self.assertEqual(code, 2)
+            self.assertFalse(d["ok"])
+            self.assertTrue(d["error"])
 
 
 class TestQcGwas(unittest.TestCase):

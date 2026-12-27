@@ -169,11 +169,38 @@ class TestNonFinitePval(unittest.TestCase):
 
         import _common as C
         buf = io.StringIO()
+        original = {"ok": True, "lam": float("nan"), "nested": [float("inf"), -float("inf")]}
         with contextlib.redirect_stdout(buf):
-            C.emit({"ok": True, "lam": float("nan")}, as_json=True)
+            code = C.emit(original, as_json=True, code=C.EXIT_INPUT)
         out = buf.getvalue()
-        json.loads(out, parse_constant=lambda c: self.fail(f"非法常量 {c}"))
-        self.assertIn("null", out, "非有限值应被置为 null 而非 NaN")
+        d = json.loads(out, parse_constant=lambda c: self.fail(f"非法常量 {c}"))
+        self.assertEqual(code, C.EXIT_INPUT, "must preserve an existing nonzero exit code")
+        self.assertFalse(d["ok"], "sanitized output is not a successful result")
+        self.assertIsNone(d["lam"])
+        self.assertEqual(d["nested"], [None, None])
+        self.assertIn("非有限", d["error"])
+        self.assertTrue(original["ok"], "do not mutate caller's input object")
+
+    def test_actual_cli_nonfinite_status_matches_exit_in_both_modes(self):
+        # No medical or research data: one synthetic row, invalid alpha.
+        p = _w("p0_3/nonfinite_cli.tsv", "test_id\tp\tfamily\nsynthetic_case\t0.5\tmain\n")
+        code, d, err = H.run_clean("testing_family.py", "--input", p, "--alpha", "nan", "--json")
+        self.assertEqual(code, 1)
+        self.assertFalse(d["ok"])
+        self.assertIsNone(d["caliber"]["alpha"])
+        self.assertIn("非有限", d["error"])
+        self.assertIn("[FAIL]", err)
+
+        for alpha, want_code, want_text in [("nan", 1, "ok=False"), ("0.05", 0, "ok=True")]:
+            with self.subTest(alpha=alpha):
+                cp = H.run_text([PY, str(SCRIPTS / "testing_family.py"),
+                                 "--input", str(p), "--alpha", alpha])
+                H.assert_no_crash(cp.stderr, cp.returncode, "testing_family.py")
+                self.assertEqual(cp.returncode, want_code)
+                self.assertTrue(cp.stdout.startswith(want_text))
+                if want_code:
+                    self.assertIn("非有限", cp.stdout)
+                    self.assertIn("[FAIL]", cp.stderr)
 
 
 # ============================================================ P0-4 se 守卫

@@ -39,6 +39,8 @@ def main() -> int:
     f = Path(args.file)
     if not f.exists():
         return C.fail(f"文件不存在: {f}", code=C.EXIT_INPUT, as_json=args.json)
+    if not f.is_file():
+        return C.fail(f"输入不是普通文件: {f}", code=C.EXIT_INPUT, as_json=args.json)
 
     checks = []
 
@@ -58,17 +60,18 @@ def main() -> int:
     checks.append({"id": "gzip", "status": "pass" if gz_ok else "fail",
                    "detail": gz_msg})
 
-    # 第 3 道：哈希
+    # 第 3 道：哈希。两种官方哈希都提供时必须逐项核实，
+    # 不能让先匹配的 MD5 遮住失败（或缺失）的 SHA-256 核验。
     if args.expect_md5:
         got = C.md5_of(f)
         checks.append({"id": "md5", "status": "pass" if got.lower() == args.expect_md5.lower()
                        else "fail", "expected": args.expect_md5.lower(), "actual": got})
-    elif args.expect_sha256:
+    if args.expect_sha256:
         got = C.sha256_of(f)
         checks.append({"id": "sha256",
                        "status": "pass" if got.lower() == args.expect_sha256.lower() else "fail",
                        "expected": args.expect_sha256.lower(), "actual": got})
-    else:
+    if not args.expect_md5 and not args.expect_sha256:
         checks.append({"id": "hash", "status": "skipped",
                        "reason": "未提供 --expect-md5/--expect-sha256"})
         checks.append({"id": "sha256_local",
